@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1a237e">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Global Offers</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;color:#222;top:0!important}
@@ -17,7 +18,7 @@ h2{margin-top:0;color:#1a237e;font-size:18px}
 input,textarea,select{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:15px}
 button{background:#1a237e;color:#fff;border:none;padding:11px 16px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:bold}
 .goog-te-banner-frame.skiptranslate{display:none!important}
-.safety-banner{background:#ffebee;border:1px solid #ef9a9a;border-left:5px solid #c62828;color:#b71c1c;padding:12px 14px;border-radius:8px;margin-bottom:16px;font-size:14px}
+.safety-banner{background:#ffebee;border:1px solid #ef9a9a;border-left:5px solid #c62828;color:#b71c1c;padding:12px 14px;border-radius:8px;margin-bottom:16px;font-size:14px;line-height:1.45}
 .supporter-banner{background:#fffde7;border:2px solid #fbc02d;padding:14px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .creator-card{background:#e8eaf6;border:1px solid #c5cae9;border-left:5px solid #1a237e;padding:18px;border-radius:10px;margin:20px 0 12px}
 .creator-quote{background:#fff;border-left:4px solid #ff6f00;padding:12px;border-radius:6px;font-style:italic;margin:12px 0}
@@ -32,7 +33,6 @@ footer{text-align:center;padding:12px;font-size:13px}
 .voice-box{background:#e8eaf6;border:1px solid #9fa8da}
 .voice-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .mic-btn{background:#d32f2f}
-.mic-btn.listening{background:#2e7d32}
 .pinned-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .cat-chip{background:#e8eaf6;color:#1a237e;border:1px solid #c5cae9;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
 .cat-chip.active{background:#1a237e;color:#fff}
@@ -54,15 +54,18 @@ footer{text-align:center;padding:12px;font-size:13px}
 .c-call{background:#1976d2}.c-wa{background:#25D366}.c-viber{background:#7360f2}.c-tg{background:#0088cc}.c-mail{background:#546e7a}.c-view{background:#455a64}
 .sold-btn{background:#00695c;padding:8px 14px;font-size:13px;margin-top:8px}
 .cloud-status{font-size:12px;color:#2e7d32;font-weight:bold;margin-bottom:10px}
+.img-grid{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.img-grid img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:1px solid #ccc;cursor:pointer}
+.photo-box{background:#f5f7ff;border:1px dashed #7986cb;padding:10px;border-radius:8px;margin-bottom:12px}
 </style>
 </head>
 <body>
 <header>
 <div><h1>🌍 Global Offers</h1><small>🚫 Без реклами • Без такси • Световна търговия</small></div>
-<div class="lang-box"><span>🌐 Език:</span><div id="google_translate_element"></div></div>
+<div class="lang-box"><span>🌐 Language / Език:</span><div id="google_translate_element"></div></div>
 </header>
 <div class="container">
-<div class="safety-banner"><strong>🛡️ Безопасност:</strong> Никога не превеждайте пари предварително! Използвайте <strong>наложен платеж с преглед и тест</strong>.</div>
+<div class="safety-banner"><strong>🛡️ Съвет за безопасност при търговия:</strong> Никога не превеждайте пари предварително по сметка на непознати лица! Използвайте доставка с <strong>наложен платеж и опция за преглед и тест</strong> или сигурни платежни методи. Сайтът свързва купувачи и продавачи директно и не носи отговорност за сделките между тях.</div>
 <div class="supporter-banner">
 <div><strong>❤️ 100% Без реклами и такси!</strong><br><small>Можете да подкрепите създателя на <strong>Global Offers</strong> с дарение с 1 € или с повече — по ваше желание и избор, за което ви благодаря!</small></div>
 <button type="button" class="donate-btn" onclick="openSupportAction()">Подкрепи създателя на Global Offers</button>
@@ -79,7 +82,7 @@ footer{text-align:center;padding:12px;font-size:13px}
 </div>
 </div>
 <div class="card voice-box">
-<h2>🎙️ Гласов преводач за чат</h2>
+<h2>🎙️ Гласов преводач за чат (Viber / WhatsApp / Telegram)</h2>
 <div class="voice-controls">
 <button type="button" id="micBtn" class="mic-btn" onclick="startVoiceInput()">🎙️ Говори</button>
 <select id="targetLang" style="width:auto;margin:0;flex:1" onchange="translateVoiceText()">
@@ -103,9 +106,14 @@ footer{text-align:center;padding:12px;font-size:13px}
 <select id="postType"><option value="buy">🔍 ТЪРСЯ ДА КУПЯ</option><option value="sell">🏷️ ПРОДАВАМ / ПРЕДЛАГАМ</option></select>
 <select id="reqCategory" onchange="checkCustomCategory()"></select>
 <div id="customCategoryBox" style="display:none;gap:8px;margin-bottom:10px"><input type="text" id="newCategoryInput" placeholder="Нова категория..." style="margin:0"><button type="button" style="background:#00695c" onclick="addNewCategory()">Запази</button></div>
-<input type="text" id="reqTitle" placeholder="Заглавие (Напр. Електрожен, Фар за BMW...)">
+<input type="text" id="reqTitle" placeholder="Заглавие (Напр. Електрожен, Фар за BMW, Пералня...)">
 <input type="text" id="reqPrice" placeholder="Цена или бюджет (напр. 150 €)">
 <div style="display:flex;gap:8px;margin:6px 0 12px"><input type="text" id="reqLocation" placeholder="Държава и Град (ЗАДЪЛЖИТЕЛНО)" style="margin:0;flex:1"><button type="button" style="background:#e65100;white-space:nowrap" onclick="detectUserLocation()">📍 Локация</button></div>
+<div class="photo-box">
+<label style="font-weight:bold;color:#1a237e;font-size:14px">📸 Добави до 4 снимки (по желание):</label>
+<input type="file" id="reqPhotos" accept="image/*" multiple onchange="previewPhotos(this)" style="margin:6px 0 0;border:none;padding:0">
+<div id="photoPreview" class="img-grid"></div>
+</div>
 <input type="text" id="reqPhone" placeholder="Телефон за Viber/WhatsApp (+359...)">
 <input type="text" id="reqTelegram" placeholder="Telegram име (без @)">
 <input type="email" id="reqEmail" placeholder="Имейл (по желание)">
@@ -137,7 +145,29 @@ footer{text-align:center;padding:12px;font-size:13px}
 function loadScript(s,cb){const e=document.createElement("script");e.src=s;if(cb)e.onload=cb;document.body.appendChild(e)}
 const gs=["https://","www.","gstatic.","com/firebasejs/10.12.2/"].join("");
 loadScript(gs+"firebase-app-compat.js",()=>loadScript(gs+"firebase-firestore-compat.js",startCloud));
-const DAYS14=14*864e5;let posts=[],curFilter="all",catFilter="",col=null;
+const DAYS14=14*864e5;let posts=[],curFilter="all",catFilter="",col=null,selectedPhotos=[];
+function previewPhotos(inp){
+  selectedPhotos=[];const box=document.getElementById("photoPreview");box.innerHTML="";
+  const files=Array.from(inp.files||[]).slice(0,4);
+  if((inp.files||[]).length>4)alert("Може да качите максимум 4 снимки!");
+  files.forEach(f=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        const c=document.createElement("canvas"),max=600;
+        let w=img.width,h=img.height;
+        if(w>h&&w>max){h*=max/w;w=max}else if(h>max){w*=max/h;h=max}
+        c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
+        const data=c.toDataURL("image/jpeg",0.65);
+        selectedPhotos.push(data);
+        const p=document.createElement("img");p.src=data;box.appendChild(p);
+      };
+      img.src=e.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+}
 function startCloud(){
   firebase.initializeApp({apiKey:"AIzaSyDMOHg1-0cLTFNgXvV0qaZaWNOwwdV4z18",authDomain:["global-offers-2",".firebaseapp",".com"].join(""),projectId:"global-offers-2",storageBucket:"global-offers-2.firebasestorage.app",messagingSenderId:"597932937822",appId:"1:597932937822:web:431d97952b969280121acf"});
   col=firebase.firestore().collection("offers");
@@ -154,18 +184,19 @@ async function addPost(){
   const title=document.getElementById("reqTitle").value.trim(),location=document.getElementById("reqLocation").value.trim(),desc=document.getElementById("reqDesc").value.trim();
   if(!title||!location)return alert("Попълни Заглавие и Държава/Град!");
   if(["казино","casino","хазарт","наркотик","дрога","оръжие","пистолет","порно","xxx","viagra","виагра"].some(w=>(title+" "+desc).toLowerCase().includes(w)))return alert("Блокирано съдържание!");
-  const btn=document.getElementById("publishBtn");btn.disabled=true;
+  const btn=document.getElementById("publishBtn");btn.disabled=true;btn.innerText="Качване...";
   try{
-    await col.add({type:document.getElementById("postType").value,category:document.getElementById("reqCategory").value,title,price:document.getElementById("reqPrice").value.trim()||"По договаряне",location,phone:document.getElementById("reqPhone").value.trim(),telegram:document.getElementById("reqTelegram").value.trim().replace("@",""),email:document.getElementById("reqEmail").value.trim(),desc,sold:false,createdAt:Date.now()});
-    document.getElementById("reqTitle").value="";document.getElementById("reqPrice").value="";document.getElementById("reqDesc").value="";
+    await col.add({type:document.getElementById("postType").value,category:document.getElementById("reqCategory").value,title,price:document.getElementById("reqPrice").value.trim()||"По договаряне",location,photos:selectedPhotos,phone:document.getElementById("reqPhone").value.trim(),telegram:document.getElementById("reqTelegram").value.trim().replace("@",""),email:document.getElementById("reqEmail").value.trim(),desc,sold:false,createdAt:Date.now()});
+    document.getElementById("reqTitle").value="";document.getElementById("reqPrice").value="";document.getElementById("reqDesc").value="";document.getElementById("reqPhotos").value="";document.getElementById("photoPreview").innerHTML="";selectedPhotos=[];
     alert("✅ Публикувано в облака за 14 дни!");
-  }catch(e){alert("Грешка: "+e.message)}finally{btn.disabled=false}
+  }catch(e){alert("Грешка: "+e.message)}finally{btn.disabled=false;btn.innerText="Публикувай безплатно (14 дни)"}
 }
 async function toggleSold(id,s){if(col)await col.doc(id).update({sold:!s})}
 async function delAdmin(id){if(window.isAdmin&&col&&confirm("Изтрий завинаги?"))await col.doc(id).delete()}
 function setFilter(f,b){curFilter=f;document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));if(b)b.classList.add("active");renderPosts()}
 function setCatFilter(c){catFilter=catFilter===c?"":c;renderPinned();renderPosts()}
 function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function openImg(src){const w=window.open("");if(w)w.document.write(`<img src="${src}" style="max-width:100%">`)}
 function renderPosts(){
   const list=document.getElementById("requestsList"),q=document.getElementById("searchInput").value.toLowerCase().trim(),now=Date.now();
   const res=posts.filter(p=>(curFilter!=="buy"||p.type==="buy")&&(curFilter!=="sell"||p.type==="sell")&&(curFilter!=="active"||!p.sold)&&(curFilter!=="sold"||p.sold)&&(!catFilter||p.category===catFilter)&&(!q||`${p.title} ${p.desc} ${p.location} ${p.category}`.toLowerCase().includes(q)));
@@ -173,7 +204,8 @@ function renderPosts(){
   const wa=["https://","wa.","me/"].join(""),tg=["https://","t.","me/"].join("");
   list.innerHTML=res.map(p=>{
     const d=Math.max(1,Math.ceil((DAYS14-(now-(p.createdAt||now)))/864e5)),ph=(p.phone||"").replace(/[^0-9+]/g,""),wph=ph.replace("+","");
-    return `<div class="request-item ${p.sold?'sold':''}"><div><span class="badge ${p.type==='buy'?'badge-buy':'badge-sell'}">${p.type==='buy'?'🔍 ТЪРСЯ':'🏷️ ПРОДАВАМ'}</span><span class="badge badge-cat">📂 ${esc(p.category||'Други')}</span><span class="badge badge-loc">📍 ${esc(p.location)}</span><span class="badge badge-days">⏳ ${d} дни</span>${p.sold?'<span class="badge badge-sold">🔴 ПРИКЛЮЧЕНА</span>':''}</div><h3 style="margin:6px 0;color:#1a237e">${esc(p.title)} — <span style="color:#2e7d32">${esc(p.price)}</span></h3><p style="margin:6px 0;white-space:pre-line">${esc(p.desc)}</p><div class="contact-bar" onclick="regView()">${ph?`<a href="tel:${ph}" class="c-btn c-call">📞 Обади се</a>`:''}${wph?`<a href="${wa}${wph}" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>`:''}${ph?`<a href="viber://chat?number=${encodeURIComponent(ph)}" class="c-btn c-viber">💜 Viber</a>`:''}${p.telegram?`<a href="${tg}${encodeURIComponent(p.telegram)}" target="_blank" class="c-btn c-tg">✈️ Telegram</a>`:''}${p.email?`<a href="mailto:${esc(p.email)}" class="c-btn c-mail">✉️ Имейл</a>`:''}<button type="button" class="c-btn c-view">👁️ Преглед</button></div><button type="button" class="sold-btn" onclick="toggleSold('${p.id}',${!!p.sold})">${p.sold?'↩️ Активна':'✅ Приключена'}</button>${window.isAdmin?`<button type="button" class="delete-admin-btn" onclick="delAdmin('${p.id}')">🗑️ Изтрий</button>`:''}</div>`;
+    const imgs=(p.photos||[]).length?`<div class="img-grid">${p.photos.map(u=>`<img src="${u}" onclick="openImg(this.src)">`).join("")}</div>`:"";
+    return `<div class="request-item ${p.sold?'sold':''}"><div><span class="badge ${p.type==='buy'?'badge-buy':'badge-sell'}">${p.type==='buy'?'🔍 ТЪРСЯ':'🏷️ ПРОДАВАМ'}</span><span class="badge badge-cat">📂 ${esc(p.category||'Други')}</span><span class="badge badge-loc">📍 ${esc(p.location)}</span><span class="badge badge-days">⏳ ${d} дни</span>${p.sold?'<span class="badge badge-sold">🔴 ПРИКЛЮЧЕНА</span>':''}</div><h3 style="margin:6px 0;color:#1a237e">${esc(p.title)} — <span style="color:#2e7d32">${esc(p.price)}</span></h3>${imgs}<p style="margin:6px 0;white-space:pre-line">${esc(p.desc)}</p><div class="contact-bar" onclick="regView()">${ph?`<a href="tel:${ph}" class="c-btn c-call">📞 Обади се</a>`:''}${wph?`<a href="${wa}${wph}" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>`:''}${ph?`<a href="viber://chat?number=${encodeURIComponent(ph)}" class="c-btn c-viber">💜 Viber</a>`:''}${p.telegram?`<a href="${tg}${encodeURIComponent(p.telegram)}" target="_blank" class="c-btn c-tg">✈️ Telegram</a>`:''}${p.email?`<a href="mailto:${esc(p.email)}" class="c-btn c-mail">✉️ Имейл</a>`:''}<button type="button" class="c-btn c-view">👁️ Преглед</button></div><button type="button" class="sold-btn" onclick="toggleSold('${p.id}',${!!p.sold})">${p.sold?'↩️ Активна':'✅ Приключена'}</button>${window.isAdmin?`<button type="button" class="delete-admin-btn" onclick="delAdmin('${p.id}')">🗑️ Изтрий</button>`:''}</div>`;
   }).join("");
 }
 const DONATION_LINK="";
@@ -184,14 +216,15 @@ function closeSupportModal(){document.getElementById("supportModal").style.displ
 window.isAdmin=sessionStorage.getItem("go_adm")==="true";
 function toggleAdminMode(){if(window.isAdmin){window.isAdmin=false;sessionStorage.removeItem("go_adm")}else if(prompt("Парола:")==="mdm2026"){window.isAdmin=true;sessionStorage.setItem("go_adm","true")}else return alert("Грешна парола!");document.getElementById("adminToggleBtn").innerText=window.isAdmin?"🔓 Изход Админ":"🔒 Вход за собственика";renderPosts()}
 if(window.isAdmin)document.getElementById("adminToggleBtn").innerText="🔓 Изход Админ";
-let cats=JSON.parse(localStorage.getItem("go_cats")||"null")||["Автомобили и авточасти","Техника и електроника","Инструменти и машини","Недвижими имоти","Дом и градина","Дрехи и обувки","Услуги и транспорт","Земеделие и животни","Спорт и хоби","Други"];
-let pins=JSON.parse(localStorage.getItem("go_pins")||"null")||["Автомобили и авточасти","Техника и електроника","Инструменти и машини"];
+let cats=JSON.parse(localStorage.getItem("go_cats")||"null")||["Електроуреди","Автомобили и авточасти","Техника и електроника","Инструменти и машини","Недвижими имоти","Дом и градина","Дрехи и обувки","Услуги и транспорт","Земеделие и животни","Спорт и хоби","Други"];
+let pins=JSON.parse(localStorage.getItem("go_pins")||"null")||["Електроуреди","Автомобили и авточасти","Техника и електроника"];
 function initCats(){document.getElementById("reqCategory").innerHTML=cats.map(c=>`<option value="${c}">${c}</option>`).join("")+'<option value="__new__">➕ Нова...</option>';document.getElementById("allCategoriesSelect").innerHTML=cats.map(c=>`<option value="${c}">${c}</option>`).join("");renderPinned()}
 function renderPinned(){document.getElementById("pinnedCategoriesBar").innerHTML=pins.map(c=>`<span class="cat-chip ${catFilter===c?'active':''}" onclick="setCatFilter('${c}')">⭐ ${c}</span>`).join("")}
 function togglePinSelectedCategory(){const c=document.getElementById("allCategoriesSelect").value;pins=pins.includes(c)?pins.filter(x=>x!==c):[...pins,c];localStorage.setItem("go_pins",JSON.stringify(pins));renderPinned()}
 function checkCustomCategory(){document.getElementById("customCategoryBox").style.display=document.getElementById("reqCategory").value==="__new__"?"flex":"none"}
 function addNewCategory(){const n=document.getElementById("newCategoryInput").value.trim();if(!n)return;if(!cats.includes(n)){cats.push(n);localStorage.setItem("go_cats",JSON.stringify(cats))}document.getElementById("newCategoryInput").value="";document.getElementById("customCategoryBox").style.display="none";initCats();document.getElementById("reqCategory").value=n}
 initCats();
+(function(){try{const l=(navigator.language||"").split("-")[0].toLowerCase();if(l&&l!=="bg"&&!document.cookie.match(/googtrans=/))document.cookie=`googtrans=/auto/${l};path=/`}catch(e){}})();
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'auto',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}
 loadScript(["https://","translate.","google.","com/translate_a/element.js?cb=googleTranslateElementInit"].join(""));
 function detectUserLocation(){const i=document.getElementById("reqLocation");i.value="Засичане...";navigator.geolocation.getCurrentPosition(p=>fetch(["https://","nominatim.","openstreetmap.","org/reverse?format=json&lat="].join("")+p.coords.latitude+"&lon="+p.coords.longitude).then(r=>r.json()).then(d=>{i.value=`${d.address.country||''}, ${d.address.city||d.address.town||''}`}).catch(()=>i.value=""),()=>i.value="")}

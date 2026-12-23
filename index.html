@@ -2,16 +2,17 @@
 <html lang="auto">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="MPBr5RN9ohM8GI7mRA1ZiFtp_9FICLoiagGVprYuDOg" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="author" content="Минчо Димитров Минчев (М.Д.М.)">
 <title>Global Offers — International Marketplace & Auto-Translator</title>
-<meta name="description" content="Global Offers — International free marketplace without ads or fees. Automatic translation in 100+ languages and built-in voice chat translator.">
-<meta name="keywords" content="global offers, international marketplace, auto translate classifieds, voice chat translator, free global trade, no ads">
+<meta name="description" content="Global Offers (Глобални оферти) — International free marketplace without ads or fees. Automatic translation in 100+ languages and built-in voice chat translator. Created by M.D.M.">
+<meta name="keywords" content="global offers, global offert, глобал оферс, глобални оферти, агенции международно, international marketplace, auto translate classifieds, voice chat translator, free global trade, no ads, Минчо Димитров Минчев, М.Д.М.">
 <meta property="og:title" content="🌈 Global Offers — International Marketplace in 100+ Languages">
 <meta property="og:description" content="Trade worldwide without language barriers! Auto-translation, voice chat translator, 0 fees, 0 ads. Created by M.D.M.">
 <meta property="og:type" content="website">
-<link rel="alternate" hreflang="x-default" href="https://github.io">
 <style>
 :root{--primary:#1e3a8a;--primary-light:#3b82f6;--accent:#f97316;--gold:#facc15;--teal:#0f766e;--bg:#eef2f6;--text:#1e293b;--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);--cut-sm:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);margin:0;color:var(--text);top:0!important;line-height:1.5}
@@ -303,13 +304,13 @@ function closeSupportModal(){document.getElementById("supportModal").style.displ
 window.isAdmin=sessionStorage.getItem("go_adm")==="true";
 function toggleAdminMode(){if(window.isAdmin){window.isAdmin=false;sessionStorage.removeItem("go_adm")}else if(prompt("Парола:")==="mdm2026"){window.isAdmin=true;sessionStorage.setItem("go_adm","true")}else return alert("Грешна парола!");document.getElementById("adminToggleBtn").innerText=window.isAdmin?"🔓 Изход Админ":"🔒 Вход за собственика";renderPosts()}
 if(window.isAdmin)document.getElementById("adminToggleBtn").innerText="🔓 Изход Админ";
-let cats=JSON.parse(localStorage.getItem("go_cats_v2")||"null")||["Автомобили","Международна работа","Авточасти","Електроника","Недвижими имоти","Ел. техника и уреди","Инструменти и машини","Дом и градина","Дрехи и обувки","Услуги и транспорт","Земеделие и животни","Спорт и хоби","Други"];
-let pins=JSON.parse(localStorage.getItem("go_pins_v2")||"null")||["Автомобили","Международна работа","Авточасти","Електроника","Недвижими имоти","Ел. техника и уреди"];
+let cats=JSON.parse(localStorage.getItem("go_cats_v3")||"null")||["Автомобили","Международна работа","Агенции","Авточасти","Електроника","Недвижими имоти","Ел. техника и уреди","Инструменти и машини","Дом и градина","Дрехи и обувки","Услуги и транспорт","Земеделие и животни","Спорт и хоби","Други"];
+let pins=JSON.parse(localStorage.getItem("go_pins_v3")||"null")||["Автомобили","Международна работа","Агенции","Авточасти","Електроника","Недвижими имоти","Ел. техника и уреди"];
 function initCats(){document.getElementById("reqCategory").innerHTML=cats.map(c=>`<option value="${c}">${c} — Международно</option>`).join("")+'<option value="__new__">➕ Нова категория...</option>';document.getElementById("allCategoriesSelect").innerHTML=cats.map(c=>`<option value="${c}">${c}</option>`).join("");renderPinned()}
 function renderPinned(){document.getElementById("pinnedCategoriesBar").innerHTML=pins.map(c=>`<span class="cat-chip ${catFilter===c?'active':''}" onclick="setCatFilter('${c}')"><span class="cat-main">⭐ ${c}</span><span class="cat-sub">🌍 Международно</span></span>`).join("")}
-function togglePinSelectedCategory(){const c=document.getElementById("allCategoriesSelect").value;pins=pins.includes(c)?pins.filter(x=>x!==c):[...pins,c];localStorage.setItem("go_pins_v2",JSON.stringify(pins));renderPinned()}
+function togglePinSelectedCategory(){const c=document.getElementById("allCategoriesSelect").value;pins=pins.includes(c)?pins.filter(x=>x!==c):[...pins,c];localStorage.setItem("go_pins_v3",JSON.stringify(pins));renderPinned()}
 function checkCustomCategory(){document.getElementById("customCategoryBox").style.display=document.getElementById("reqCategory").value==="__new__"?"flex":"none"}
-function addNewCategory(){const n=document.getElementById("newCategoryInput").value.trim();if(!n)return;if(!cats.includes(n)){cats.push(n);localStorage.setItem("go_cats_v2",JSON.stringify(cats))}if(!pins.includes(n)){pins.push(n);localStorage.setItem("go_pins_v2",JSON.stringify(pins))}document.getElementById("newCategoryInput").value="";document.getElementById("customCategoryBox").style.display="none";initCats();document.getElementById("reqCategory").value=n}
+function addNewCategory(){const n=document.getElementById("newCategoryInput").value.trim();if(!n)return;if(!cats.includes(n)){cats.push(n);localStorage.setItem("go_cats_v3",JSON.stringify(cats))}if(!pins.includes(n)){pins.push(n);localStorage.setItem("go_pins_v3",JSON.stringify(pins))}document.getElementById("newCategoryInput").value="";document.getElementById("customCategoryBox").style.display="none";initCats();document.getElementById("reqCategory").value=n}
 initCats();
 (function(){try{const l=(navigator.language||"").split("-")[0].toLowerCase();if(l&&l!=="bg"&&!document.cookie.match(/googtrans=/))document.cookie=`googtrans=/auto/${l};path=/`}catch(e){}})();
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'auto',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}

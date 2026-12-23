@@ -194,7 +194,7 @@ footer{text-align:center;padding:14px;font-size:13px}
 <input type="text" id="reqPrice" placeholder="Цена или бюджет (напр. 150 €)">
 <div style="display:flex;gap:8px;margin:6px 0 12px"><input type="text" id="reqLocation" placeholder="Държава и Град (ЗАДЪЛЖИТЕЛНО)" style="margin:0;flex:1"><button type="button" style="background:#ea580c;white-space:nowrap" onclick="detectUserLocation()">📍 Локация</button></div>
 <div class="photo-box">
-<label style="font-weight:bold;color:#1e3a8a;font-size:14px">📸 Добави до 4 снимки (по желание):</label>
+<label style="font-weight:bold;color:#1e3a8a;font-size:14px">📸 Добави до 4 снимки (по желание • 25 GB облак):</label>
 <input type="file" id="reqPhotos" accept="image/*" multiple onchange="previewPhotos(this)" style="margin:6px 0 0;border:none;padding:0;background:transparent">
 <div id="photoPreview" class="img-grid"></div>
 </div>
@@ -228,6 +228,8 @@ footer{text-align:center;padding:14px;font-size:13px}
 </div>
 <script>
 const OFFICIAL_URL=["https://","y7ekosjnx423ha.","github.","io/global-offers/"].join("");
+const CLOUDINARY_CLOUD="b3ywwco7";
+const CLOUDINARY_PRESET="wgth3s98";
 document.getElementById("officialUrlText").innerText=OFFICIAL_URL;
 function copySiteAddress(){navigator.clipboard.writeText(OFFICIAL_URL);alert("✅ Официалният адрес е копиран:\n"+OFFICIAL_URL)}
 function loadScript(s,cb){const e=document.createElement("script");e.src=s;if(cb)e.onload=cb;document.body.appendChild(e)}
@@ -258,11 +260,11 @@ function previewPhotos(inp){
     r.onload=e=>{
       const img=new Image();
       img.onload=()=>{
-        const c=document.createElement("canvas"),max=600;
+        const c=document.createElement("canvas"),max=900;
         let w=img.width,h=img.height;
         if(w>h&&w>max){h*=max/w;w=max}else if(h>max){w*=max/h;h=max}
         c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
-        const data=c.toDataURL("image/jpeg",0.65);
+        const data=c.toDataURL("image/jpeg",0.78);
         selectedPhotos.push(data);
         const p=document.createElement("img");p.src=data;box.appendChild(p);
       };
@@ -271,6 +273,18 @@ function previewPhotos(inp){
     r.readAsDataURL(f);
   });
 }
+async function uploadToCloudinary(dataUrl){
+  try{
+    const fd=new FormData();
+    fd.append("file",dataUrl);
+    fd.append("upload_preset",CLOUDINARY_PRESET);
+    const url=["https://","api.","cloudinary.","com/v1_1/",CLOUDINARY_CLOUD,"/image/upload"].join("");
+    const res=await fetch(url,{method:"POST",body:fd});
+    const j=await res.json();
+    if(j.secure_url)return j.secure_url;
+  }catch(e){}
+  return dataUrl;
+}
 function startCloud(){
   firebase.initializeApp({apiKey:"AIzaSyDMOHg1-0cLTFNgXvV0qaZaWNOwwdV4z18",authDomain:["global-offers-2",".firebaseapp",".com"].join(""),projectId:"global-offers-2",storageBucket:"global-offers-2.firebasestorage.app",messagingSenderId:"597932937822",appId:"1:597932937822:web:431d97952b969280121acf"});
   col=firebase.firestore().collection("offers");
@@ -278,7 +292,7 @@ function startCloud(){
     const now=Date.now(),arr=[];
     for(const d of snap.docs){const v=d.data();if(now-(v.createdAt||now)>DAYS14){try{await col.doc(d.id).delete()}catch(e){}}else arr.push({id:d.id,...v})}
     posts=arr;
-    document.getElementById("cloudStatus").innerText=`☁️ Облакът е активен (${posts.length} международни обяви • 14 дни)`;
+    document.getElementById("cloudStatus").innerText=`☁️ Облакът + 25 GB фото-сървър са активни (${posts.length} обяви • 14 дни)`;
     renderCountries();renderPosts();
   },err=>{const el=document.getElementById("cloudStatus");el.innerText="⚠️ "+err.message;el.style.color="#dc2626"});
 }
@@ -299,9 +313,11 @@ async function addPost(){
   const title=document.getElementById("reqTitle").value.trim(),location=document.getElementById("reqLocation").value.trim(),desc=document.getElementById("reqDesc").value.trim();
   if(!title||!location)return alert("Попълни Заглавие и Държава/Град!");
   if(["казино","casino","хазарт","наркотик","дрога","оръжие","пистолет","порно","xxx","viagra","виагра"].some(w=>(title+" "+desc).toLowerCase().includes(w)))return alert("Блокирано съдържание!");
-  const btn=document.getElementById("publishBtn");btn.disabled=true;btn.innerText="Качване...";
+  const btn=document.getElementById("publishBtn");btn.disabled=true;btn.innerText="Качване в облака...";
   try{
-    await col.add({type:document.getElementById("postType").value,category:cat,subCategory:subCat,title,price:document.getElementById("reqPrice").value.trim()||"По договаряне",location,photos:selectedPhotos,phone:document.getElementById("reqPhone").value.trim(),telegram:document.getElementById("reqTelegram").value.trim().replace("@",""),email:document.getElementById("reqEmail").value.trim(),desc,sold:false,createdAt:Date.now()});
+    const finalPhotos=[];
+    for(const imgData of selectedPhotos){finalPhotos.push(await uploadToCloudinary(imgData))}
+    await col.add({type:document.getElementById("postType").value,category:cat,subCategory:subCat,title,price:document.getElementById("reqPrice").value.trim()||"По договаряне",location,photos:finalPhotos,phone:document.getElementById("reqPhone").value.trim(),telegram:document.getElementById("reqTelegram").value.trim().replace("@",""),email:document.getElementById("reqEmail").value.trim(),desc,sold:false,createdAt:Date.now()});
     document.getElementById("reqTitle").value="";document.getElementById("reqPrice").value="";document.getElementById("reqDesc").value="";document.getElementById("reqPhotos").value="";document.getElementById("photoPreview").innerHTML="";selectedPhotos=[];
     alert("✅ Публикувано в облака за 14 дни!");
   }catch(e){alert("Грешка: "+e.message)}finally{btn.disabled=false;btn.innerText="Публикувай безплатно (14 дни)"}

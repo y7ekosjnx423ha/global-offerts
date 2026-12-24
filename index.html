@@ -24,9 +24,9 @@ header h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.3px;background
 .world-badge{font-size:11.5px;font-weight:800;letter-spacing:1px;background:linear-gradient(135deg,#0284c7,#0f766e);color:#fff;-webkit-text-fill-color:#fff;padding:3px 9px;clip-path:var(--cut-sm);border:1px solid rgba(250,204,21,.55);vertical-align:middle}
 .globe-dot{font-size:21px;-webkit-text-fill-color:initial;filter:drop-shadow(0 0 6px rgba(56,189,248,.6))}
 header small{color:#cbd5e1;font-size:12.5px;display:block;margin-top:4px;font-weight:500}
-.site-url-pill{margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(15,23,42,.75);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;padding:5px 10px;clip-path:var(--cut-sm);font-size:11.5px;font-family:monospace;cursor:pointer;word-break:break-all}
-.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.world-emblem{width:255px;height:98px;flex-shrink:0}
+.header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.world-emblem{width:300px;height:156px;flex-shrink:0}
+@media(max-width:440px){.world-emblem{width:100%;max-width:320px;height:auto}}
 .header-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .lang-box{background:rgba(255,255,255,.96);color:var(--primary);padding:5px 10px;clip-path:var(--cut-sm);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
 .share-site-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(250,204,21,.45);padding:6px 12px;clip-path:var(--cut-sm);font-size:12.5px;font-weight:700;cursor:pointer}
@@ -48,7 +48,8 @@ button{background:var(--primary);color:#fff;border:none;padding:12px 18px;clip-p
 .creator-card{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:5px solid var(--primary);padding:20px;clip-path:var(--cut);margin:22px 0 14px}
 .creator-quote{background:#fff;border-left:4px solid var(--accent);padding:14px;clip-path:var(--cut-sm);font-style:italic;margin:14px 0}
 .creator-wish{font-weight:700;color:#15803d;font-size:16px}
-footer{text-align:center;padding:14px;font-size:13px}
+footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.footer-url-box{background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;padding:8px 14px;clip-path:var(--cut-sm);font-size:12px;font-family:monospace;cursor:pointer;word-break:break-all;display:inline-flex;align-items:center;gap:6px}
 .admin-link{color:#64748b;text-decoration:underline;cursor:pointer;font-size:12px}
 .delete-admin-btn{background:#dc2626;padding:8px 13px;font-size:13px;margin:8px 0 0 6px}
 .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.75);z-index:9999;justify-content:center;align-items:center;padding:15px;box-sizing:border-box}
@@ -108,59 +109,72 @@ footer{text-align:center;padding:14px;font-size:13px}
 <h1>Global Offers <span class="globe-dot">🌐</span> <span class="world-badge">🌍 WORLD</span></h1>
 </div>
 <small>Световна платформа за търговия с целия свят — без граници, езикови бариери, такси и реклами</small>
-<div class="site-url-pill" onclick="copySiteAddress()" title="Натисни, за да копираш адреса">🔗 Адрес: <span id="officialUrlText"></span> 📋</div>
 </div>
 <div class="header-right">
-<svg class="world-emblem" viewBox="0 0 360 126">
+<svg class="world-emblem" viewBox="0 0 380 192">
 <defs>
-<linearGradient id="skyHalo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/><stop offset="100%" stop-color="#facc15" stop-opacity="0.18"/></linearGradient>
-<linearGradient id="silhouetteGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047" stop-opacity="0.54"/><stop offset="100%" stop-color="#ca8a04" stop-opacity="0.34"/></linearGradient>
+<linearGradient id="skyFrame" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090d16"/><stop offset="65%" stop-color="#1e3a8a" stop-opacity="0.85"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+<linearGradient id="monGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient>
+<linearGradient id="monBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#9a3412"/></linearGradient>
+<linearGradient id="monTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#99f6e4"/><stop offset="65%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
+<linearGradient id="monSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
 <linearGradient id="maneDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
 <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient>
 <linearGradient id="faceGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
 </defs>
-<ellipse cx="180" cy="64" rx="176" ry="58" fill="url(#skyHalo)" stroke="#facc15" stroke-opacity="0.28" stroke-width="1"/>
-<g fill="url(#silhouetteGold)" stroke="#fde047" stroke-opacity="0.45" stroke-width="0.7">
-<!-- 1. Статуята на свободата (Америка) -->
-<rect x="14" y="76" width="11" height="18" rx="1"/>
-<polygon points="16,76 23,76 21,52 18,52"/>
-<circle cx="19.5" cy="48" r="2.8"/>
-<path d="M21 55 L27 41" stroke="#fde047" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
-<circle cx="27" cy="39" r="2" fill="#fef08a" fill-opacity="0.75"/>
-<!-- 2. Пирамида на маите (Латинска Америка) -->
-<polygon points="32,94 66,94 59,71 39,71"/>
-<rect x="45" y="65" width="8" height="6"/>
-<!-- 3. Египетски пирамиди (Африка) -->
-<polygon points="65,94 103,94 84,59"/>
-<polygon points="94,94 122,94 108,69"/>
-<!-- 4. АРАБСКИ СВЯТ: Бурдж Халифа + платното Бурдж Ал Араб (Дубай) -->
-<polygon points="124,94 134,94 131,42 129,28 127,42"/>
-<line x1="129" y1="20" x2="129" y2="28" stroke="#fef08a" stroke-width="1.2"/>
-<path d="M136 94 L136 66 Q 147 76 143 94 Z"/>
-<line x1="138" y1="64" x2="138" y2="94" stroke="#fef08a" stroke-width="0.9"/>
-<!-- 5. Римският Колизеум (Европа) -->
-<path d="M218 94 L218 63 L234 67 L248 73 L258 81 L258 94 Z"/>
-<!-- 6. Пристанището на Картаген (Средиземноморие) -->
-<path d="M262 94 L262 79 Q 277 70 292 79 L292 94 Z"/>
-<!-- 7. Кремъл (Евразия) -->
-<rect x="298" y="65" width="13" height="29"/>
-<polygon points="297,65 312,65 304.5,42"/>
-<rect x="314" y="73" width="15" height="21"/>
-<path d="M316 73 Q 319 63 322 73 M323 73 Q 326 63 329 73"/>
+<rect x="2" y="2" width="376" height="188" rx="16" fill="url(#skyFrame)" stroke="#facc15" stroke-opacity="0.55" stroke-width="1.4"/>
+<g fill="url(#monTeal)" stroke="#ccfbf1" stroke-width="0.7">
+<rect x="12" y="88" width="14" height="22" rx="1"/>
+<polygon points="14,88 24,88 21.5,56 16.5,56"/>
+<circle cx="19" cy="51" r="3.2"/>
+<path d="M21.5 60 L29 42" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
+<circle cx="29" cy="39" r="2.8" fill="#fef08a"/>
 </g>
-<!-- 8. ВЕЛИКАТА КИТАЙСКА СТЕНА (Видна крепостна стена със зъбери и стражеви кули) -->
+<g fill="url(#monBronze)" stroke="#ffedd5" stroke-width="0.7">
+<polygon points="36,110 80,110 70,80 46,80"/>
+<line x1="40" y1="98" x2="76" y2="98"/><line x1="43" y1="89" x2="73" y2="89"/>
+<rect x="53" y="72" width="10" height="8"/>
+<polygon points="53,110 63,110 60,80 56,80" fill="#7c2d12"/>
+</g>
+<g fill="url(#monGold)" stroke="#fef9c3" stroke-width="0.7">
+<polygon points="88,110 134,110 111,64"/>
+<polygon points="111,64 134,110 122,110" fill="#a16207"/>
+<polygon points="126,110 158,110 142,78"/>
+</g>
+<g fill="url(#monSilver)" stroke="#e0f2fe" stroke-width="0.7">
+<polygon points="166,110 178,110 175,38 172,18 169,38"/>
+<line x1="172" y1="7" x2="172" y2="18" stroke="#fef08a" stroke-width="1.5"/>
+<path d="M182 110 L182 70 Q 198 85 192 110 Z"/>
+<line x1="184" y1="68" x2="184" y2="110" stroke="#fef08a" stroke-width="1.1"/>
+</g>
+<g fill="url(#monBronze)" stroke="#fef08a" stroke-width="0.7">
+<path d="M204 110 L204 70 L226 75 L246 83 L256 92 L256 110 Z"/>
+<path d="M209 110 v-7 a2.5 2.5 0 0 1 5 0 v7 M219 110 v-7 a2.5 2.5 0 0 1 5 0 v7 M229 110 v-7 a2.5 2.5 0 0 1 5 0 v7 M239 110 v-6 a2.5 2.5 0 0 1 5 0 v6 M248 110 v-5 a2 2 0 0 1 4 0 v5" fill="#090d16" stroke="none"/>
+<path d="M209 94 v-6 a2.5 2.5 0 0 1 5 0 v6 M219 94 v-6 a2.5 2.5 0 0 1 5 0 v6 M229 94 v-5 a2.5 2.5 0 0 1 5 0 v5" fill="#090d16" stroke="none"/>
+</g>
+<g fill="url(#monGold)" stroke="#fef08a" stroke-width="0.7">
+<path d="M266 110 L266 90 Q 284 78 302 90 L302 110 Z"/>
+<path d="M272 110 v-9 a3.2 3.2 0 0 1 6.4 0 v9 M289 110 v-9 a3.2 3.2 0 0 1 6.4 0 v9" fill="#090d16" stroke="none"/>
+<circle cx="284" cy="84" r="3.2" fill="#fef08a"/>
+</g>
+<g fill="url(#monBronze)" stroke="#fef08a" stroke-width="0.7">
+<rect x="312" y="72" width="16" height="38"/>
+<polygon points="310,72 330,72 320,42"/>
+<polygon points="320,35 321.5,38.5 325,38.5 322,40.5 323,44 320,42 317,44 318,40.5 315,38.5 318.5,38.5" fill="#ef4444" stroke="none"/>
+<rect x="332" y="82" width="24" height="28"/>
+<path d="M335 82 Q 339 70 343 82 M345 82 Q 349 70 353 82" fill="#fde047"/>
+</g>
 <g>
-<path d="M10 103 Q 95 91 180 97 Q 265 91 350 103 L350 109 Q 265 97 180 103 Q 95 97 10 109 Z" fill="#ca8a04" fill-opacity="0.65" stroke="#fde047" stroke-opacity="0.8" stroke-width="0.9"/>
-<path d="M14 102 v-3.5 h5 v3.5 h6 v-3.5 h5 v3.5 h6 v-3.5 h5 v3.5 h6 v-3.5 h5 v3.5 M296 102 v-3.5 h5 v3.5 h6 v-3.5 h5 v3.5 h6 v-3.5 h5 v3.5 h6 v-3.5 h5 v3.5" fill="none" stroke="#fef08a" stroke-opacity="0.85" stroke-width="1.2"/>
-<rect x="52" y="88" width="12" height="10" fill="#d97706" fill-opacity="0.75" stroke="#fef08a" stroke-opacity="0.8" stroke-width="0.8"/>
-<path d="M51 88 L58 84 L65 88 Z" fill="#fde047" fill-opacity="0.8"/>
-<rect x="296" y="88" width="12" height="10" fill="#d97706" fill-opacity="0.75" stroke="#fef08a" stroke-opacity="0.8" stroke-width="0.8"/>
-<path d="M295 88 L302 84 L309 88 Z" fill="#fde047" fill-opacity="0.8"/>
+<path d="M6 125 Q 95 113 190 120 Q 285 113 374 125 L374 136 Q 285 124 190 131 Q 95 124 6 136 Z" fill="#b45309" stroke="#fde047" stroke-width="1.1"/>
+<path d="M12 124 v-4 h6 v4 h7 v-4 h6 v4 h7 v-4 h6 v4 h7 v-4 h6 v4 M314 124 v-4 h6 v4 h7 v-4 h6 v4 h7 v-4 h6 v4 h7 v-4 h6 v4" fill="none" stroke="#fef08a" stroke-width="1.4"/>
+<rect x="64" y="108" width="15" height="12" fill="#d97706" stroke="#fef08a" stroke-width="0.9"/>
+<path d="M62 108 L71.5 103 L81 108 Z" fill="#fde047"/>
+<rect x="301" y="108" width="15" height="12" fill="#d97706" stroke="#fef08a" stroke-width="0.9"/>
+<path d="M299 108 L308.5 103 L318 108 Z" fill="#fde047"/>
 </g>
-<!-- Морски хоризонт -->
-<path d="M24 114 Q 102 109 180 114 T 336 114" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round"/>
-<!-- ПРЕДЕН ПЛАН: ЦАРСКИЯТ ЗЛАТЕН ЛЪВ С КОРОНА В ЦЕНТЪРА -->
-<g transform="translate(125, 3)" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,0.65))">
+<path d="M6 136 Q 95 128 190 136 T 374 136 L374 186 L6 186 Z" fill="#0284c7" opacity="0.5"/>
+<path d="M18 148 Q 65 143 112 148 M268 148 Q 315 143 362 148 M26 168 Q 75 163 120 168 M260 168 Q 308 163 354 168" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+<g transform="translate(146, 94) scale(0.8)" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,0.85))">
 <rect x="53.5" y="1" width="3" height="8" fill="#fef08a"/><rect x="51" y="3.5" width="8" height="2.5" fill="#fef08a"/>
 <polygon points="33,24 30,11 42,18 55,8 68,18 80,11 77,24" fill="url(#crownGold)" stroke="#fff" stroke-width="1"/>
 <rect x="33" y="22" width="44" height="4" rx="1" fill="#ca8a04"/>
@@ -270,7 +284,10 @@ footer{text-align:center;padding:14px;font-size:13px}
 <p class="creator-wish">✨ БЛАГОДАРЯ НА ВСИЧКИ ПРЕДВАРИТЕЛНО!</p>
 <button type="button" class="donate-btn" onclick="openSupportAction()">Подкрепи създателя на Global Offers</button>
 </div>
-<footer><span class="admin-link" id="adminToggleBtn" onclick="toggleAdminMode()">🔒 Вход за собственика</span></footer>
+<footer>
+<div class="footer-url-box" onclick="copySiteAddress()" title="Натисни, за да копираш адреса">🔗 Официален адрес: <span id="officialUrlText"></span> 📋</div>
+<span class="admin-link" id="adminToggleBtn" onclick="toggleAdminMode()">🔒 Вход за собственика</span>
+</footer>
 </div>
 <script>
 const OFFICIAL_URL=["https://","y7ekosjnx423ha.","github.","io/global-offers/"].join("");
@@ -424,8 +441,4 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 loadScript(["https://","translate.","google.","com/translate_a/element.js?cb=googleTranslateElementInit"].join(""));
 function detectUserLocation(){const i=document.getElementById("reqLocation");i.value="Засичане...";navigator.geolocation.getCurrentPosition(p=>fetch(["https://","nominatim.","openstreetmap.","org/reverse?format=json&lat="].join("")+p.coords.latitude+"&lon="+p.coords.longitude).then(r=>r.json()).then(d=>{i.value=`${d.address.country||''}, ${d.address.city||d.address.town||''}`}).catch(()=>i.value=""),()=>i.value="")}
 let tt=null;function startVoiceInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Използвай микрофона на клавиатурата!");const r=new SR();r.lang=navigator.language||'bg-BG';r.onresult=e=>{document.getElementById("voiceSourceText").value=e.results[0][0].transcript;translateVoiceText()};r.start()}
-function translateVoiceText(){clearTimeout(tt);tt=setTimeout(()=>{const t=document.getElementById("voiceSourceText").value.trim(),l=document.getElementById("targetLang").value;if(!t){document.getElementById("voiceTranslatedText").value="";return}fetch(["https://","translate.","googleapis.","com/translate_a/single?client=gtx&sl=auto&tl="].join("")+l+"&dt=t&q="+encodeURIComponent(t)).then(r=>r.json()).then(d=>{document.getElementById("voiceTranslatedText").value=d[0].map(x=>x[0]).join("")})},400)}
-function copyTranslation(){const t=document.getElementById("voiceTranslatedText").value;if(t){navigator.clipboard.writeText(t);alert("Копирано!")}}
-</script>
-</body>
-</html>
+function translateVoiceText(){clearTimeout(tt);tt=setTimeout(()=>{const t=document.getElementById

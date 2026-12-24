@@ -469,4 +469,4 @@ initCats();
 (function(){try{const l=(navigator.language||"").split("-")[0].toLowerCase();if(l&&l!=="bg"&&!document.cookie.match(/googtrans=/))document.cookie=`googtrans=/auto/${l};path=/`}catch(e){}})();
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'auto',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}
 loadScript(["https://","translate.","google.","com/translate_a/element.js?cb=googleTranslateElementInit"].join(""));
-function detectUserLocation(){const i=document.getElementById("reqLocation");i.value="Засичане...";navigator.geolocation.getCurrentPosition(p=>fetch(["https://","nominatim.","openstreetmap.","org/reverse?format=json&lat="].join("")+p.coords.latitude+"&lon="+p.coords.longitude).then(r=>r.json()).then(d=>{i.value=`${d.address.country||''}, ${d.address.city||d.address.town||''}`}).catch(()=>i.value
+function detectUserLocation(){const i=document.getElementById("reqLocation");i.value="Засичане...";navigator.geolocation.getCurrentPosition(p=>fetch(["https://","nominatim

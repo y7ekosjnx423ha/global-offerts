@@ -358,15 +358,17 @@ async function deleteFromCloudinaryByToken(tokens){
   }
 }
 function startCloud(){
-  firebase.initializeApp({apiKey:"AIzaSyDMOHg1-0cLTFNgXvV0qaZaWNOwwdV4z18",authDomain:["global-offers-2",".firebaseapp",".com"].join(""),projectId:"global-offers-2",storageBucket:"global-offers-2.firebasestorage.app",messagingSenderId:"597932937822",appId:"1:597932937822:web:431d97952b969280121acf"});
-  col=firebase.firestore().collection("offers");
-  col.orderBy("createdAt","desc").onSnapshot(async snap=>{
-    const now=Date.now(),arr=[];
-    for(const d of snap.docs){const v=d.data();if(v.sold||(now-(v.createdAt||now)>DAYS14)){try{await deleteFromCloudinaryByToken(v.deleteTokens);await col.doc(d.id).delete()}catch(e){}}else arr.push({id:d.id,...v})}
-    posts=arr;
-    document.getElementById("cloudStatus").innerText=`☁️ Облакът + 25 GB фото-сървър са активни (${posts.length} обяви • 14 дни)`;
-    renderCountries();renderPosts();
-  },err=>{const el=document.getElementById("cloudStatus");el.innerText="⚠️ "+err.message;el.style.color="#dc2626"});
+  try{
+    firebase.initializeApp({apiKey:"AIzaSyDMOHg1-0cLTFNgXvV0qaZaWNOwwdV4z18",authDomain:["global-offers-2",".firebaseapp",".com"].join(""),projectId:"global-offers-2",storageBucket:"global-offers-2.firebasestorage.app",messagingSenderId:"597932937822",appId:"1:597932937822:web:431d97952b969280121acf"});
+    col=firebase.firestore().collection("offers");
+    col.orderBy("createdAt","desc").onSnapshot(async snap=>{
+      const now=Date.now(),arr=[];
+      for(const d of snap.docs){const v=d.data();if(v.sold||(now-(v.createdAt||now)>DAYS14)){try{await deleteFromCloudinaryByToken(v.deleteTokens);await col.doc(d.id).delete()}catch(e){}}else arr.push({id:d.id,...v})}
+      posts=arr;
+      document.getElementById("cloudStatus").innerText=`☁️ Облакът + 25 GB фото-сървър са активни (${posts.length} обяви • 14 дни)`;
+      renderCountries();renderPosts();
+    },err=>{const el=document.getElementById("cloudStatus");el.innerText="⚠️ "+err.message;el.style.color="#dc2626"});
+  }catch(e){const el=document.getElementById("cloudStatus");el.innerText="⚠️ "+e.message;el.style.color="#dc2626"}
 }
 function renderCountries(){
   const bar=document.getElementById("countryFilterBar");
@@ -469,4 +471,4 @@ initCats();
 (function(){try{const l=(navigator.language||"").split("-")[0].toLowerCase();if(l&&l!=="bg"&&!document.cookie.match(/googtrans=/))document.cookie=`googtrans=/auto/${l};path=/`}catch(e){}})();
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'auto',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}
 loadScript(["https://","translate.","google.","com/translate_a/element.js?cb=googleTranslateElementInit"].join(""));
-function detectUserLocation(){const i=document.getElementById("reqLocation");i.value="Засичане...";
+function detectUserLocation(){const i=document.getElementById("reqLocation");i.value="Засичане...";navigator.geolocation.getCurrentPosition(p=>fetch(["https://","nominatim.","openstreetmap.","org/reverse?format=

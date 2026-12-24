@@ -17,7 +17,7 @@
 :root{--primary:#1e3a8a;--primary-light:#3b82f6;--accent:#f97316;--gold:#facc15;--teal:#0f766e;--bg:#eef2f6;--text:#1e293b;--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);--cut-sm:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);margin:0;color:var(--text);top:0!important;line-height:1.5}
 header{background:radial-gradient(circle at top left,#1e3a8a 0%,#0f172a 75%);color:#fff;padding:18px 20px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 4px 16px rgba(15,23,42,.25)}
-.brand-box{display:flex;flex-direction:column;max-width:440px}
+.brand-box{display:flex;flex-direction:column;max-width:420px}
 .logo-title-wrap{position:relative;display:inline-block;padding-top:16px}
 .title-rainbow-arc{position:absolute;top:0;left:0;width:230px;height:28px;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 header h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.3px;background:linear-gradient(90deg,#ffffff 0%,#e0f2fe 50%,#fde047 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -25,8 +25,11 @@ header h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.3px;background
 .globe-dot{font-size:21px;-webkit-text-fill-color:initial;filter:drop-shadow(0 0 6px rgba(56,189,248,.6))}
 header small{color:#cbd5e1;font-size:12.5px;display:block;margin-top:4px;font-weight:500}
 .header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.world-emblem{width:300px;height:156px;flex-shrink:0}
-@media(max-width:440px){.world-emblem{width:100%;max-width:320px;height:auto}}
+.emblem-col{display:flex;flex-direction:column;align-items:center;max-width:360px}
+.world-emblem{width:340px;height:165px;flex-shrink:0;overflow:visible}
+@media(max-width:440px){.world-emblem{width:100%;max-width:340px;height:auto}}
+.etiquette-note{margin-top:6px;background:rgba(255,255,255,.07);border-left:3px solid var(--gold);color:#e2e8f0;padding:7px 11px;clip-path:var(--cut-sm);font-size:11.5px;line-height:1.4;text-align:left}
+.etiquette-note strong{color:#fde047}
 .header-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .lang-box{background:rgba(255,255,255,.96);color:var(--primary);padding:5px 10px;clip-path:var(--cut-sm);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
 .share-site-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(250,204,21,.45);padding:6px 12px;clip-path:var(--cut-sm);font-size:12.5px;font-weight:700;cursor:pointer}
@@ -76,7 +79,6 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 .c-chip{background:#fff7ed;color:#9a3412;padding:5px 11px;clip-path:var(--cut-sm);font-size:12px;font-weight:700;cursor:pointer}
 .c-chip.active{background:#ea580c;color:#fff}
 .request-item{clip-path:var(--cut);padding:16px;margin-bottom:14px;background:#fff;border-left:4px solid var(--teal);box-shadow:0 3px 10px rgba(0,0,0,.04)}
-.request-item.sold{background:#f8fafc;border-left-color:#dc2626;opacity:.78}
 .badge{display:inline-block;padding:5px 10px;clip-path:var(--cut-sm);font-size:12px;font-weight:700;margin:0 5px 5px 0}
 .badge-loc{background:#fff7ed;color:#c2410c}
 .badge-buy{background:#dbeafe;color:#1e40af}
@@ -84,7 +86,6 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 .badge-cat{background:#ccfbf1;color:#0f766e}
 .badge-sub{background:#e0e7ff;color:#3730a3}
 .badge-days{background:#dcfce7;color:#15803d}
-.badge-sold{background:#dc2626;color:#fff}
 .contact-bar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
 .c-btn{text-decoration:none;color:#fff;padding:8px 12px;clip-path:var(--cut-sm);font-size:13px;font-weight:700;border:none;cursor:pointer}
 .c-call{background:#2563eb}.c-wa{background:#16a34a}.c-viber{background:#7c3aed}.c-tg{background:#0284c7}.c-mail{background:#475569}.c-view{background:#334155}
@@ -111,9 +112,9 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 <small>Световна платформа за търговия с целия свят — без граници, езикови бариери, такси и реклами</small>
 </div>
 <div class="header-right">
-<svg class="world-emblem" viewBox="0 0 380 192">
+<div class="emblem-col">
+<svg class="world-emblem" viewBox="0 0 400 186">
 <defs>
-<linearGradient id="skyFrame" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090d16"/><stop offset="65%" stop-color="#1e3a8a" stop-opacity="0.85"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
 <linearGradient id="monGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient>
 <linearGradient id="monBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#9a3412"/></linearGradient>
 <linearGradient id="monTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#99f6e4"/><stop offset="65%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
@@ -122,59 +123,57 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient>
 <linearGradient id="faceGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
 </defs>
-<rect x="2" y="2" width="376" height="188" rx="16" fill="url(#skyFrame)" stroke="#facc15" stroke-opacity="0.55" stroke-width="1.4"/>
-<g fill="url(#monTeal)" stroke="#ccfbf1" stroke-width="0.7">
-<rect x="12" y="88" width="14" height="22" rx="1"/>
-<polygon points="14,88 24,88 21.5,56 16.5,56"/>
-<circle cx="19" cy="51" r="3.2"/>
-<path d="M21.5 60 L29 42" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
-<circle cx="29" cy="39" r="2.8" fill="#fef08a"/>
+<g fill="url(#monTeal)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
+<rect x="8" y="86" width="16" height="22" rx="1"/>
+<polygon points="10,86 22,86 19,52 13,52"/>
+<circle cx="16" cy="46" r="3.6"/>
+<path d="M19 56 L28 36" stroke="#99f6e4" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="28" cy="33" r="3.2" fill="#fef08a" stroke="#fff" stroke-width="1"/>
 </g>
-<g fill="url(#monBronze)" stroke="#ffedd5" stroke-width="0.7">
-<polygon points="36,110 80,110 70,80 46,80"/>
-<line x1="40" y1="98" x2="76" y2="98"/><line x1="43" y1="89" x2="73" y2="89"/>
-<rect x="53" y="72" width="10" height="8"/>
-<polygon points="53,110 63,110 60,80 56,80" fill="#7c2d12"/>
+<g fill="url(#monBronze)" stroke="#fef08a" stroke-width="1.2" stroke-linejoin="round">
+<polygon points="34,108 82,108 71,76 45,76"/>
+<line x1="38" y1="96" x2="78" y2="96"/><line x1="41" y1="86" x2="75" y2="86"/>
+<rect x="52" y="67" width="12" height="9"/>
+<polygon points="52,108 64,108 61,76 55,76" fill="#7c2d12"/>
 </g>
-<g fill="url(#monGold)" stroke="#fef9c3" stroke-width="0.7">
-<polygon points="88,110 134,110 111,64"/>
-<polygon points="111,64 134,110 122,110" fill="#a16207"/>
-<polygon points="126,110 158,110 142,78"/>
+<g fill="url(#monGold)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
+<polygon points="90,108 140,108 115,58"/>
+<polygon points="115,58 140,108 127,108" fill="#a16207"/>
+<polygon points="130,108 166,108 148,74"/>
 </g>
-<g fill="url(#monSilver)" stroke="#e0f2fe" stroke-width="0.7">
-<polygon points="166,110 178,110 175,38 172,18 169,38"/>
-<line x1="172" y1="7" x2="172" y2="18" stroke="#fef08a" stroke-width="1.5"/>
-<path d="M182 110 L182 70 Q 198 85 192 110 Z"/>
-<line x1="184" y1="68" x2="184" y2="110" stroke="#fef08a" stroke-width="1.1"/>
+<g fill="url(#monSilver)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
+<polygon points="172,108 186,108 182,34 179,14 176,34"/>
+<line x1="179" y1="3" x2="179" y2="14" stroke="#fef08a" stroke-width="1.6"/>
+<path d="M190 108 L190 66 Q 208 82 201 108 Z"/>
+<line x1="192" y1="64" x2="192" y2="108" stroke="#fef08a" stroke-width="1.2"/>
 </g>
-<g fill="url(#monBronze)" stroke="#fef08a" stroke-width="0.7">
-<path d="M204 110 L204 70 L226 75 L246 83 L256 92 L256 110 Z"/>
-<path d="M209 110 v-7 a2.5 2.5 0 0 1 5 0 v7 M219 110 v-7 a2.5 2.5 0 0 1 5 0 v7 M229 110 v-7 a2.5 2.5 0 0 1 5 0 v7 M239 110 v-6 a2.5 2.5 0 0 1 5 0 v6 M248 110 v-5 a2 2 0 0 1 4 0 v5" fill="#090d16" stroke="none"/>
-<path d="M209 94 v-6 a2.5 2.5 0 0 1 5 0 v6 M219 94 v-6 a2.5 2.5 0 0 1 5 0 v6 M229 94 v-5 a2.5 2.5 0 0 1 5 0 v5" fill="#090d16" stroke="none"/>
+<g fill="url(#monBronze)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
+<path d="M214 108 L214 66 L238 71 L259 79 L270 89 L270 108 Z"/>
+<path d="M220 108 v-8 a2.8 2.8 0 0 1 5.6 0 v8 M231 108 v-8 a2.8 2.8 0 0 1 5.6 0 v8 M242 108 v-8 a2.8 2.8 0 0 1 5.6 0 v8 M253 108 v-7 a2.8 2.8 0 0 1 5.6 0 v7 M262 108 v-6 a2.2 2.2 0 0 1 4.4 0 v6" fill="#0f172a" stroke="none"/>
+<path d="M220 90 v-6 a2.8 2.8 0 0 1 5.6 0 v6 M231 90 v-6 a2.8 2.8 0 0 1 5.6 0 v6 M242 90 v-5 a2.8 2.8 0 0 1 5.6 0 v5" fill="#0f172a" stroke="none"/>
 </g>
-<g fill="url(#monGold)" stroke="#fef08a" stroke-width="0.7">
-<path d="M266 110 L266 90 Q 284 78 302 90 L302 110 Z"/>
-<path d="M272 110 v-9 a3.2 3.2 0 0 1 6.4 0 v9 M289 110 v-9 a3.2 3.2 0 0 1 6.4 0 v9" fill="#090d16" stroke="none"/>
-<circle cx="284" cy="84" r="3.2" fill="#fef08a"/>
+<g fill="url(#monGold)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
+<path d="M278 108 L278 86 Q 298 73 318 86 L318 108 Z"/>
+<path d="M285 108 v-10 a3.5 3.5 0 0 1 7 0 v10 M304 108 v-10 a3.5 3.5 0 0 1 7 0 v10" fill="#0f172a" stroke="none"/>
+<circle cx="298" cy="80" r="3.6" fill="#fef08a"/>
 </g>
-<g fill="url(#monBronze)" stroke="#fef08a" stroke-width="0.7">
-<rect x="312" y="72" width="16" height="38"/>
-<polygon points="310,72 330,72 320,42"/>
-<polygon points="320,35 321.5,38.5 325,38.5 322,40.5 323,44 320,42 317,44 318,40.5 315,38.5 318.5,38.5" fill="#ef4444" stroke="none"/>
-<rect x="332" y="82" width="24" height="28"/>
-<path d="M335 82 Q 339 70 343 82 M345 82 Q 349 70 353 82" fill="#fde047"/>
+<g fill="url(#monBronze)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
+<rect x="326" y="68" width="18" height="40"/>
+<polygon points="324,68 346,68 335,36"/>
+<polygon points="335,28 336.8,32 341,32 337.5,34.5 338.8,38.5 335,36 331.2,38.5 332.5,34.5 329,32 333.2,32" fill="#ef4444" stroke="#fff" stroke-width="0.7"/>
+<rect x="348" y="78" width="26" height="30"/>
+<path d="M351 78 Q 355 65 359 78 M362 78 Q 366 65 370 78" fill="#fde047"/>
 </g>
 <g>
-<path d="M6 125 Q 95 113 190 120 Q 285 113 374 125 L374 136 Q 285 124 190 131 Q 95 124 6 136 Z" fill="#b45309" stroke="#fde047" stroke-width="1.1"/>
-<path d="M12 124 v-4 h6 v4 h7 v-4 h6 v4 h7 v-4 h6 v4 h7 v-4 h6 v4 M314 124 v-4 h6 v4 h7 v-4 h6 v4 h7 v-4 h6 v4 h7 v-4 h6 v4" fill="none" stroke="#fef08a" stroke-width="1.4"/>
-<rect x="64" y="108" width="15" height="12" fill="#d97706" stroke="#fef08a" stroke-width="0.9"/>
-<path d="M62 108 L71.5 103 L81 108 Z" fill="#fde047"/>
-<rect x="301" y="108" width="15" height="12" fill="#d97706" stroke="#fef08a" stroke-width="0.9"/>
-<path d="M299 108 L308.5 103 L318 108 Z" fill="#fde047"/>
+<path d="M4 123 Q 100 110 200 118 Q 300 110 396 123 L396 135 Q 300 122 200 130 Q 100 122 4 135 Z" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>
+<path d="M12 122 v-4.5 h6 v4.5 h7 v-4.5 h6 v4.5 h7 v-4.5 h6 v4.5 h7 v-4.5 h6 v4.5 M334 122 v-4.5 h6 v4.5 h7 v-4.5 h6 v4.5 h7 v-4.5 h6 v4.5 h7 v-4.5 h6 v4.5" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+<rect x="66" y="105" width="16" height="13" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<path d="M64 105 L74 99 L84 105 Z" fill="#fde047" stroke="#fff" stroke-width="0.8"/>
+<rect x="318" y="105" width="16" height="13" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<path d="M316 105 L326 99 L336 105 Z" fill="#fde047" stroke="#fff" stroke-width="0.8"/>
 </g>
-<path d="M6 136 Q 95 128 190 136 T 374 136 L374 186 L6 186 Z" fill="#0284c7" opacity="0.5"/>
-<path d="M18 148 Q 65 143 112 148 M268 148 Q 315 143 362 148 M26 168 Q 75 163 120 168 M260 168 Q 308 163 354 168" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
-<g transform="translate(146, 94) scale(0.8)" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,0.85))">
+<path d="M16 144 Q 68 138 120 144 M280 144 Q 332 138 384 144 M28 162 Q 80 156 130 162 M270 162 Q 320 156 372 162" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+<g transform="translate(156, 88) scale(0.8)" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,0.85))">
 <rect x="53.5" y="1" width="3" height="8" fill="#fef08a"/><rect x="51" y="3.5" width="8" height="2.5" fill="#fef08a"/>
 <polygon points="33,24 30,11 42,18 55,8 68,18 80,11 77,24" fill="url(#crownGold)" stroke="#fff" stroke-width="1"/>
 <rect x="33" y="22" width="44" height="4" rx="1" fill="#ca8a04"/>
@@ -190,6 +189,8 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 <path d="M47 84 Q55 92 63 84 L55 95 Z" fill="#78350f"/>
 </g>
 </svg>
+<div class="etiquette-note">🤝 <strong>Учтиво напомняне:</strong> Когато осъществите сделка, намерите търсеното или ангажиментът ви приключи, моля отбележете обявата си чрез бутона за статус под нея — тя се премахва веднага, за да не ви безпокоят повече и да уважим времето на другите потребители.</div>
+</div>
 <div class="header-actions">
 <button type="button" class="share-site-btn" onclick="sharePlatform()">📤 Сподели</button>
 <div class="lang-box"><span>🌐 Language:</span><div id="google_translate_element"></div></div>
@@ -272,8 +273,6 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 <button class="tab-btn active" onclick="setFilter('all',this)">🌍 Всички</button>
 <button class="tab-btn" onclick="setFilter('buy',this)">🔍 Купувачи / Търсещи</button>
 <button class="tab-btn" onclick="setFilter('sell',this)">🏷️ Продавачи / Оферти</button>
-<button class="tab-btn" onclick="setFilter('active',this)">🟢 Активни</button>
-<button class="tab-btn" onclick="setFilter('sold',this)">🔴 Приключени</button>
 </div>
 <div class="country-bar" id="countryFilterBar"></div>
 <div id="requestsList"></div>
@@ -313,6 +312,12 @@ const CAT_DESC={
   "Електроника":"🌍 Международно • Телефони, компютри",
   "Ел. техника и уреди":"🌍 Международно • Бяла и черна техника"
 };
+function getDoneLabel(cat,type){
+  if(cat==="Работа (Директни обяви)")return type==="buy"?"✅ Кандидатът е намерен":"✅ Позицията е заета";
+  if(cat==="Агенции")return"✅ Офертата е приключена";
+  if(cat==="Запознанства")return"✅ Контактът е осъществен";
+  return type==="buy"?"✅ Намерено":"✅ Продадено";
+}
 function sharePlatform(){if(navigator.share)navigator.share({title:"Global Offers (World)",text:"🌈 Безплатна световна платформа без реклами и такси!",url:OFFICIAL_URL});else copySiteAddress()}
 function previewPhotos(inp){
   selectedPhotos=[];const box=document.getElementById("photoPreview");box.innerHTML="";
@@ -323,11 +328,11 @@ function previewPhotos(inp){
     r.onload=e=>{
       const img=new Image();
       img.onload=()=>{
-        const c=document.createElement("canvas"),max=900;
+        const c=document.createElement("canvas"),max=800;
         let w=img.width,h=img.height;
         if(w>h&&w>max){h*=max/w;w=max}else if(h>max){w*=max/h;h=max}
         c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
-        const data=c.toDataURL("image/jpeg",0.78);
+        const data=c.toDataURL("image/jpeg",0.7);
         selectedPhotos.push(data);
         const p=document.createElement("img");p.src=data;box.appendChild(p);
       };
@@ -344,16 +349,23 @@ async function uploadToCloudinary(dataUrl){
     const url=["https://","api.","cloudinary.","com/v1_1/",CLOUDINARY_CLOUD,"/image/upload"].join("");
     const res=await fetch(url,{method:"POST",body:fd});
     const j=await res.json();
-    if(j.secure_url)return j.secure_url;
+    if(j.secure_url)return{url:j.secure_url,token:j.delete_token||""};
   }catch(e){}
-  return dataUrl;
+  return{url:dataUrl,token:""};
+}
+async function deleteFromCloudinaryByToken(tokens){
+  const url=["https://","api.","cloudinary.","com/v1_1/",CLOUDINARY_CLOUD,"/delete_by_token"].join("");
+  for(const tk of (tokens||[])){
+    if(!tk)continue;
+    try{const fd=new FormData();fd.append("token",tk);await fetch(url,{method:"POST",body:fd})}catch(e){}
+  }
 }
 function startCloud(){
   firebase.initializeApp({apiKey:"AIzaSyDMOHg1-0cLTFNgXvV0qaZaWNOwwdV4z18",authDomain:["global-offers-2",".firebaseapp",".com"].join(""),projectId:"global-offers-2",storageBucket:"global-offers-2.firebasestorage.app",messagingSenderId:"597932937822",appId:"1:597932937822:web:431d97952b969280121acf"});
   col=firebase.firestore().collection("offers");
   col.orderBy("createdAt","desc").onSnapshot(async snap=>{
     const now=Date.now(),arr=[];
-    for(const d of snap.docs){const v=d.data();if(now-(v.createdAt||now)>DAYS14){try{await col.doc(d.id).delete()}catch(e){}}else arr.push({id:d.id,...v})}
+    for(const d of snap.docs){const v=d.data();if(v.sold||(now-(v.createdAt||now)>DAYS14)){try{await deleteFromCloudinaryByToken(v.deleteTokens);await col.doc(d.id).delete()}catch(e){}}else arr.push({id:d.id,...v})}
     posts=arr;
     document.getElementById("cloudStatus").innerText=`☁️ Облакът + 25 GB фото-сървър са активни (${posts.length} обяви • 14 дни)`;
     renderCountries();renderPosts();
@@ -378,15 +390,35 @@ async function addPost(){
   if(["казино","casino","хазарт","наркотик","дрога","оръжие","пистолет","порно","xxx","viagra","виагра"].some(w=>(title+" "+desc).toLowerCase().includes(w)))return alert("Блокирано съдържание!");
   const btn=document.getElementById("publishBtn");btn.disabled=true;btn.innerText="Качване в облака...";
   try{
-    const finalPhotos=[];
-    for(const imgData of selectedPhotos){finalPhotos.push(await uploadToCloudinary(imgData))}
-    await col.add({type:document.getElementById("postType").value,category:cat,subCategory:subCat,title,price:document.getElementById("reqPrice").value.trim()||"По договаряне",location,photos:finalPhotos,phone:document.getElementById("reqPhone").value.trim(),telegram:document.getElementById("reqTelegram").value.trim().replace("@",""),email:document.getElementById("reqEmail").value.trim(),desc,sold:false,createdAt:Date.now()});
+    const finalPhotos=[],deleteTokens=[];
+    for(const imgData of selectedPhotos){
+      const res=await uploadToCloudinary(imgData);
+      finalPhotos.push(res.url);
+      if(res.token)deleteTokens.push(res.token);
+    }
+    await col.add({type:document.getElementById("postType").value,category:cat,subCategory:subCat,title,price:document.getElementById("reqPrice").value.trim()||"По договаряне",location,photos:finalPhotos,deleteTokens,phone:document.getElementById("reqPhone").value.trim(),telegram:document.getElementById("reqTelegram").value.trim().replace("@",""),email:document.getElementById("reqEmail").value.trim(),desc,sold:false,createdAt:Date.now()});
     document.getElementById("reqTitle").value="";document.getElementById("reqPrice").value="";document.getElementById("reqDesc").value="";document.getElementById("reqPhotos").value="";document.getElementById("photoPreview").innerHTML="";selectedPhotos=[];
     alert("✅ Публикувано в облака за 14 дни!");
   }catch(e){alert("Грешка: "+e.message)}finally{btn.disabled=false;btn.innerText="Публикувай безплатно (14 дни)"}
 }
-async function toggleSold(id,s){if(col)await col.doc(id).update({sold:!s})}
-async function delAdmin(id){if(window.isAdmin&&col&&confirm("Изтрий завинаги?"))await col.doc(id).delete()}
+async function finishAndCleanPost(id){
+  if(!col)return;
+  if(confirm("Сигурни ли сте, че сделката е приключена и искате да премахнете обявата завинаги, за да не ви безпокоят повече?")){
+    try{
+      const p=posts.find(x=>x.id===id);
+      if(p&&p.deleteTokens)await deleteFromCloudinaryByToken(p.deleteTokens);
+      await col.doc(id).delete();
+      alert("✅ Благодарим ви! Обявата е премахната и паметта е почистена.");
+    }catch(e){alert("Грешка: "+e.message)}
+  }
+}
+async function delAdmin(id){
+  if(window.isAdmin&&col&&confirm("Изтрий завинаги?")){
+    const p=posts.find(x=>x.id===id);
+    if(p&&p.deleteTokens)await deleteFromCloudinaryByToken(p.deleteTokens);
+    await col.doc(id).delete();
+  }
+}
 function setFilter(f,b){curFilter=f;document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));if(b)b.classList.add("active");renderPosts()}
 function setCatFilter(c){catFilter=catFilter===c?"":c;subCatFilter="";renderPinned();renderPosts()}
 function setSubCatFilter(s){subCatFilter=subCatFilter===s?"":s;renderPinned();renderPosts()}
@@ -394,14 +426,15 @@ function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&l
 function openImg(src){const w=window.open("");if(w)w.document.write(`<img src="${src}" style="max-width:100%">`)}
 function renderPosts(){
   const list=document.getElementById("requestsList"),q=document.getElementById("searchInput").value.toLowerCase().trim(),now=Date.now();
-  const res=posts.filter(p=>(curFilter!=="buy"||p.type==="buy")&&(curFilter!=="sell"||p.type==="sell")&&(curFilter!=="active"||!p.sold)&&(curFilter!=="sold"||p.sold)&&(!catFilter||p.category===catFilter||(catFilter==="Работа (Директни обяви)"&&p.category==="Международна работа"))&&(!subCatFilter||p.subCategory===subCatFilter)&&(!countryFilter||(p.location||"").toLowerCase().startsWith(countryFilter.toLowerCase()))&&(!q||`${p.title} ${p.desc} ${p.location} ${p.category} ${p.subCategory||''}`.toLowerCase().includes(q)));
+  const res=posts.filter(p=>(curFilter!=="buy"||p.type==="buy")&&(curFilter!=="sell"||p.type==="sell")&&(!catFilter||p.category===catFilter||(catFilter==="Работа (Директни обяви)"&&p.category==="Международна работа"))&&(!subCatFilter||p.subCategory===subCatFilter)&&(!countryFilter||(p.location||"").toLowerCase().startsWith(countryFilter.toLowerCase()))&&(!q||`${p.title} ${p.desc} ${p.location} ${p.category} ${p.subCategory||''}`.toLowerCase().includes(q)));
   if(!res.length){list.innerHTML='<p style="text-align:center;color:#64748b">Няма обяви.</p>';return}
   const wa=["https://","wa.","me/"].join(""),tg=["https://","t.","me/"].join("");
   list.innerHTML=res.map(p=>{
     const d=Math.max(1,Math.ceil((DAYS14-(now-(p.createdAt||now)))/864e5)),ph=(p.phone||"").replace(/[^0-9+]/g,""),wph=ph.replace("+","");
     const imgs=(p.photos||[]).length?`<div class="img-grid">${p.photos.map(u=>`<img src="${u}" onclick="openImg(this.src)">`).join("")}</div>`:"";
     const subIcon=p.category==="Запознанства"?"❤️":"🏢";
-    return `<div class="request-item ${p.sold?'sold':''}"><div><span class="badge ${p.type==='buy'?'badge-buy':'badge-sell'}">${p.type==='buy'?'🔍 ТЪРСЯ':'🏷️ ПРОДАВАМ / ПРЕДЛАГАМ'}</span><span class="badge badge-cat">📂 ${esc(p.category||'Други')}</span>${p.subCategory?`<span class="badge badge-sub">${subIcon} ${esc(p.subCategory)}</span>`:''}<span class="badge badge-loc">📍 ${esc(p.location)}</span><span class="badge badge-days">⏳ ${d} дни</span>${p.sold?'<span class="badge badge-sold">🔴 ПРИКЛЮЧЕНА</span>':''}</div><h3 style="margin:6px 0;color:#1e3a8a">${esc(p.title)} — <span style="color:#15803d">${esc(p.price)}</span></h3>${imgs}<p style="margin:6px 0;white-space:pre-line">${esc(p.desc)}</p><div class="contact-bar" onclick="regView()">${ph?`<a href="tel:${ph}" class="c-btn c-call">📞 Обади се</a>`:''}${wph?`<a href="${wa}${wph}" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>`:''}${ph?`<a href="viber://chat?number=${encodeURIComponent(ph)}" class="c-btn c-viber">💜 Viber</a>`:''}${p.telegram?`<a href="${tg}${encodeURIComponent(p.telegram)}" target="_blank" class="c-btn c-tg">✈️ Telegram</a>`:''}${p.email?`<a href="mailto:${esc(p.email)}" class="c-btn c-mail">✉️ Имейл</a>`:''}<button type="button" class="c-btn c-view">👁️ Преглед</button></div><button type="button" class="sold-btn" onclick="toggleSold('${p.id}',${!!p.sold})">${p.sold?'↩️ Активна':'✅ Приключена'}</button>${window.isAdmin?`<button type="button" class="delete-admin-btn" onclick="delAdmin('${p.id}')">🗑️ Изтрий</button>`:''}</div>`;
+    const doneBtnText=getDoneLabel(p.category,p.type);
+    return `<div class="request-item"><div><span class="badge ${p.type==='buy'?'badge-buy':'badge-sell'}">${p.type==='buy'?'🔍 ТЪРСЯ':'🏷️ ПРОДАВАМ / ПРЕДЛАГАМ'}</span><span class="badge badge-cat">📂 ${esc(p.category||'Други')}</span>${p.subCategory?`<span class="badge badge-sub">${subIcon} ${esc(p.subCategory)}</span>`:''}<span class="badge badge-loc">📍 ${esc(p.location)}</span><span class="badge badge-days">⏳ ${d} дни</span></div><h3 style="margin:6px 0;color:#1e3a8a">${esc(p.title)} — <span style="color:#15803d">${esc(p.price)}</span></h3>${imgs}<p style="margin:6px 0;white-space:pre-line">${esc(p.desc)}</p><div class="contact-bar" onclick="regView()">${ph?`<a href="tel:${ph}" class="c-btn c-call">📞 Обади се</a>`:''}${wph?`<a href="${wa}${wph}" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>`:''}${ph?`<a href="viber://chat?number=${encodeURIComponent(ph)}" class="c-btn c-viber">💜 Viber</a>`:''}${p.telegram?`<a href="${tg}${encodeURIComponent(p.telegram)}" target="_blank" class="c-btn c-tg">✈️ Telegram</a>`:''}${p.email?`<a href="mailto:${esc(p.email)}" class="c-btn c-mail">✉️ Имейл</a>`:''}<button type="button" class="c-btn c-view">👁️ Преглед</button></div><button type="button" class="sold-btn" onclick="finishAndCleanPost('${p.id}')">${doneBtnText}</button>${window.isAdmin?`<button type="button" class="delete-admin-btn" onclick="delAdmin('${p.id}')">🗑️ Изтрий</button>`:''}</div>`;
   }).join("");
 }
 const DONATION_LINK="";
@@ -428,17 +461,4 @@ function togglePinSelectedCategory(){const c=document.getElementById("allCategor
 function onPostCategoryChange(){
   const v=document.getElementById("reqCategory").value;
   document.getElementById("customCategoryBox").style.display=v==="__new__"?"flex":"none";
-  const subBox=document.getElementById("postSubBox"),subSel=document.getElementById("reqSubCategory"),subs=SUB_MAP[v];
-  if(subs){
-    subBox.style.display="block";
-    subSel.innerHTML=subs.map(s=>`<option value="${s}">${esc(v)}: ${s}</option>`).join("");
-  }else{subBox.style.display="none";subSel.innerHTML=""}
-}
-function addNewCategory(){const n=document.getElementById("newCategoryInput").value.trim();if(!n)return;if(!cats.includes(n)){cats.push(n);localStorage.setItem("go_cats_v5",JSON.stringify(cats))}if(!pins.includes(n)){pins.push(n);localStorage.setItem("go_pins_v5",JSON.stringify(pins))}document.getElementById("newCategoryInput").value="";document.getElementById("customCategoryBox").style.display="none";initCats();document.getElementById("reqCategory").value=n;onPostCategoryChange()}
-initCats();
-(function(){try{const l=(navigator.language||"").split("-")[0].toLowerCase();if(l&&l!=="bg"&&!document.cookie.match(/googtrans=/))document.cookie=`googtrans=/auto/${l};path=/`}catch(e){}})();
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'auto',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}
-loadScript(["https://","translate.","google.","com/translate_a/element.js?cb=googleTranslateElementInit"].join(""));
-function detectUserLocation(){const i=document.getElementById("reqLocation");i.value="Засичане...";navigator.geolocation.getCurrentPosition(p=>fetch(["https://","nominatim.","openstreetmap.","org/reverse?format=json&lat="].join("")+p.coords.latitude+"&lon="+p.coords.longitude).then(r=>r.json()).then(d=>{i.value=`${d.address.country||''}, ${d.address.city||d.address.town||''}`}).catch(()=>i.value=""),()=>i.value="")}
-let tt=null;function startVoiceInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Използвай микрофона на клавиатурата!");const r=new SR();r.lang=navigator.language||'bg-BG';r.onresult=e=>{document.getElementById("voiceSourceText").value=e.results[0][0].transcript;translateVoiceText()};r.start()}
-function translateVoiceText(){clearTimeout(tt);tt=setTimeout(()=>{const t=document.getElementById
+  const subBox=document.getElementById("post

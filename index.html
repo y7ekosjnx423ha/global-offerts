@@ -17,19 +17,18 @@
 :root{--primary:#1e3a8a;--primary-light:#3b82f6;--accent:#f97316;--gold:#facc15;--teal:#0f766e;--bg:#eef2f6;--text:#1e293b;--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);--cut-sm:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);margin:0;color:var(--text);top:0!important;line-height:1.5}
 header{background:radial-gradient(circle at top left,#1e3a8a 0%,#0f172a 75%);color:#fff;padding:18px 20px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 4px 16px rgba(15,23,42,.25)}
-.brand-box{display:flex;flex-direction:column;max-width:480px}
+.brand-box{display:flex;flex-direction:column;flex:1;min-width:220px}
 .logo-title-wrap{position:relative;display:inline-block;padding-top:16px}
 .title-rainbow-arc{position:absolute;top:0;left:0;width:230px;height:28px;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 header h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.3px;background:linear-gradient(90deg,#ffffff 0%,#e0f2fe 50%,#fde047 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .world-badge{font-size:11.5px;font-weight:800;letter-spacing:1px;background:linear-gradient(135deg,#0284c7,#0f766e);color:#fff;-webkit-text-fill-color:#fff;padding:3px 9px;clip-path:var(--cut-sm);border:1px solid rgba(250,204,21,.55);vertical-align:middle}
 .globe-dot{font-size:21px;-webkit-text-fill-color:initial;filter:drop-shadow(0 0 6px rgba(56,189,248,.6))}
 header small{color:#cbd5e1;font-size:12.5px;display:block;margin-top:4px;font-weight:500}
-.site-url-pill{margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(15,23,42,.75);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;padding:5px 10px;clip-path:var(--cut-sm);font-size:11.5px;font-family:monospace;cursor:pointer;word-break:break-all}
-.etiquette-note{margin-top:8px;background:rgba(255,255,255,.07);border-left:3px solid var(--gold);color:#e2e8f0;padding:7px 11px;clip-path:var(--cut-sm);font-size:11.5px;line-height:1.4;text-align:left}
-.etiquette-note strong{color:#fde047}
-.header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.royal-lion{width:76px;height:82px;flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(250,204,21,.45))}
+.header-center{display:flex;justify-content:center;align-items:center;flex:0 0 auto}
+.royal-lion{width:82px;height:88px;flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(250,204,21,.45))}
+.header-right{display:flex;align-items:center;justify-content:flex-end;flex:1;min-width:180px}
 .header-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+@media(max-width:640px){header{flex-direction:column;text-align:center}.brand-box,.header-right{align-items:center;justify-content:center;width:100%}.header-actions{align-items:center}}
 .lang-box{background:rgba(255,255,255,.96);color:var(--primary);padding:5px 10px;clip-path:var(--cut-sm);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px;min-height:28px}
 .share-site-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(250,204,21,.45);padding:6px 12px;clip-path:var(--cut-sm);font-size:12.5px;font-weight:700;cursor:pointer}
 .features-strip{background:#090d16;color:#e2e8f0;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;border-bottom:3px solid;border-image:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#3b82f6,#a855f7) 1}
@@ -47,10 +46,12 @@ button{background:var(--primary);color:#fff;border:none;padding:12px 18px;clip-p
 .safety-card-left{background:#fef2f2;border-left:5px solid #dc2626;color:#991b1b;padding:14px 16px;clip-path:var(--cut);font-size:13.5px}
 .safety-card-right{background:#eff6ff;border-left:5px solid #1e3a8a;color:#1e3a8a;padding:14px 16px;clip-path:var(--cut);font-size:13.5px}
 .supporter-banner{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-left:5px solid #f59e0b;padding:16px;clip-path:var(--cut);margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.etiquette-box{background:#fffbeb;border-left:4px solid #f59e0b;color:#78350f;padding:10px 12px;clip-path:var(--cut-sm);font-size:12.5px;margin-bottom:12px}
 .creator-card{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-left:5px solid var(--primary);padding:20px;clip-path:var(--cut);margin:22px 0 14px}
 .creator-quote{background:#fff;border-left:4px solid var(--accent);padding:14px;clip-path:var(--cut-sm);font-style:italic;margin:14px 0}
 .creator-wish{font-weight:700;color:#15803d;font-size:16px}
-footer{text-align:center;padding:14px;font-size:13px}
+footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.footer-url-box{background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;padding:8px 14px;clip-path:var(--cut-sm);font-size:12px;font-family:monospace;cursor:pointer;word-break:break-all;display:inline-flex;align-items:center;gap:6px}
 .admin-link{color:#64748b;text-decoration:underline;cursor:pointer;font-size:12px}
 .delete-admin-btn{background:#dc2626;padding:8px 13px;font-size:13px;margin:8px 0 0 6px}
 .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.75);z-index:9999;justify-content:center;align-items:center;padding:15px;box-sizing:border-box}
@@ -111,10 +112,8 @@ footer{text-align:center;padding:14px;font-size:13px}
 <h1>Global Offers <span class="globe-dot">🌐</span> <span class="world-badge">🌍 WORLD</span></h1>
 </div>
 <small>Международна платформа за търговия без езикови бариери, такси и реклами</small>
-<div class="site-url-pill" onclick="copySiteAddress()" title="Натисни, за да копираш адреса">🔗 Адрес: <span id="officialUrlText"></span> 📋</div>
-<div class="etiquette-note">🤝 <strong>Учтиво напомняне:</strong> Когато продадете стоката или намерите търсеното, моля премахнете обявата си чрез вашия личен бутон под нея, за да не ви притесняват повече и да уважим времето на другите потребители.</div>
 </div>
-<div class="header-right">
+<div class="header-center">
 <svg class="royal-lion" viewBox="0 0 110 120">
 <defs>
 <linearGradient id="maneDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
@@ -134,6 +133,8 @@ footer{text-align:center;padding:14px;font-size:13px}
 <path d="M55 72 L55 78 M45 77 Q50 81 55 78 Q60 81 65 77" fill="none" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M47 84 Q55 92 63 84 L55 95 Z" fill="#ffffff" stroke="#d97706" stroke-width="0.6"/>
 </svg>
+</div>
+<div class="header-right">
 <div class="header-actions">
 <button type="button" class="share-site-btn" onclick="sharePlatform()">📤 Сподели</button>
 <div class="lang-box"><span>🌐 Language:</span><div id="google_translate_element"></div></div>
@@ -198,7 +199,7 @@ footer{text-align:center;padding:14px;font-size:13px}
 <input type="text" id="reqPrice" placeholder="Цена или бюджет (напр. 150 €)">
 <div style="display:flex;gap:8px;margin:6px 0 12px"><input type="text" id="reqLocation" placeholder="Държава и Град (ЗАДЪЛЖИТЕЛНО)" style="margin:0;flex:1"><button type="button" style="background:#ea580c;white-space:nowrap" onclick="detectUserLocation()">📍 Локация</button></div>
 <div class="photo-box">
-<label style="font-weight:bold;color:#1e3a8a;font-size:14px">📸 Добави до 4 снимки (50–70 KB • 25 GB облак):</label>
+<label style="font-weight:bold;color:#1e3a8a;font-size:14px">📸 Добави до 4 снимки (по желание):</label>
 <input type="file" id="reqPhotos" accept="image/*" multiple onchange="previewPhotos(this)" style="margin:6px 0 0;border:none;padding:0;background:transparent">
 <div id="photoPreview" class="img-grid"></div>
 </div>
@@ -206,6 +207,7 @@ footer{text-align:center;padding:14px;font-size:13px}
 <input type="text" id="reqTelegram" placeholder="Telegram име (без @)">
 <input type="email" id="reqEmail" placeholder="Имейл (по желание)">
 <textarea id="reqDesc" rows="2" placeholder="Подробности..."></textarea>
+<div class="etiquette-box">🤝 <strong>Учтиво напомняне:</strong> Когато продадете стоката или намерите търсеното, моля премахнете обявата си чрез бутона под нея (или от <strong>„📋 Моите обяви“</strong>), за да не ви притесняват повече.</div>
 <button id="publishBtn" onclick="addPost()">Публикувай безплатно (14 дни)</button>
 </div>
 <div class="card">
@@ -227,7 +229,10 @@ footer{text-align:center;padding:14px;font-size:13px}
 <p class="creator-wish">✨ БЛАГОДАРЯ НА ВСИЧКИ ПРЕДВАРИТЕЛНО!</p>
 <button type="button" class="donate-btn" onclick="openSupportAction()">Подкрепи създателя на Global Offers</button>
 </div>
-<footer><span class="admin-link" id="adminToggleBtn" onclick="toggleAdminMode()">🔒 Вход за собственика</span></footer>
+<footer>
+<div class="footer-url-box" onclick="copySiteAddress()" title="Натисни, за да копираш адреса">🔗 Официален адрес: <span id="officialUrlText"></span> 📋</div>
+<span class="admin-link" id="adminToggleBtn" onclick="toggleAdminMode()">🔒 Вход за собственика</span>
+</footer>
 </div>
 <script>
 const OFFICIAL_URL = ["https://","y7ekosjnx423ha.","github.","io/global-offers/"].join("");

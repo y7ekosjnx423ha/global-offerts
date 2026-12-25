@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Минчо Димитров Минчев (М.Д.М.)">
-<title>Global Offers (World) — International Marketplace & Auto-Translator</title>
-<meta name="description" content="Global Offers (Глобални оферти) — World international free marketplace without ads or fees. Automatic translation in 100+ languages including Chinese, built-in voice chat translator and WeChat support. Created by M.D.M.">
-<meta name="keywords" content="global offers, world global offers, global offert, глобал оферс, глобални оферти, търговия с китай, китайски стоки директно, wechat, агенции международно, запознанства международно, работа директни обяви, international marketplace, auto translate classifieds, voice chat translator, free global trade, no ads, Минчо Димитров Минчев, М.Д.М.">
-<meta property="og:title" content="🌈 Global Offers (World) — International Marketplace in 100+ Languages">
-<meta property="og:description" content="Trade worldwide including China without language barriers! Auto-translation, voice chat translator, 0 fees, 0 ads. Created by M.D.M.">
+<title>Global Offers (World) — 全球免费贸易平台 | International Marketplace &amp; Auto-Translator</title>
+<meta name="description" content="Global Offers (全球免费贸易平台 / Глобални оферти) — World international free marketplace without ads or fees (零手续费, 无广告). Direct China &amp; global trade (中国外贸直供), automatic translation in 100+ languages and WeChat voice translator. Created by M.D.M.">
+<meta name="keywords" content="global offers, world global offers, global offert, 全球免费贸易平台, 零手续费, 无广告, 中国外贸直供, 国际贸易平台, 微信外贸, 跨境采购, 全球供求信息, глобал оферс, глобални оферти, търговия с китай, китайски стоки директно, wechat, агенции международно, запознанства международно, работа директни обяви, international marketplace, auto translate classifieds, voice chat translator, free global trade, no ads, Минчо Димитров Минчев, М.Д.М.">
+<meta property="og:title" content="🌈 Global Offers (World) — 全球免费贸易平台 | International Marketplace in 100+ Languages">
+<meta property="og:description" content="Trade worldwide including China without language barriers! 全球免费贸易平台 • 零手续费 • 无广告 • WeChat &amp; Voice Translator. Created by M.D.M.">
 <meta property="og:type" content="website">
 <style>
 :root{--primary:#1e3a8a;--primary-light:#3b82f6;--accent:#f97316;--gold:#facc15;--teal:#0f766e;--bg:#eef2f6;--text:#1e293b;--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);--cut-sm:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
@@ -239,508 +239,56 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 </footer>
 </div>
 <script>
-const OFFICIAL_URL = ["https://","y7ekosjnx423ha.","github.","io/global-offers/"].join("");
-const CLOUDINARY_CLOUD = "b3ywwco7";
-const CLOUDINARY_PRESET = "wgth3s98";
-document.getElementById("officialUrlText").innerText = OFFICIAL_URL;
-
-let myDeviceKey = localStorage.getItem("go_device_key");
-if (!myDeviceKey) {
-  myDeviceKey = "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-  localStorage.setItem("go_device_key", myDeviceKey);
-}
-let myPostIds = JSON.parse(localStorage.getItem("go_my_posts") || "[]");
-
-function isMyPost(p) {
-  return (p.ownerKey && p.ownerKey === myDeviceKey) || myPostIds.includes(p.id);
-}
-
-function copySiteAddress() {
-  navigator.clipboard.writeText(OFFICIAL_URL);
-  alert("✅ Официалният адрес е копиран:\n" + OFFICIAL_URL);
-}
-
-function copyWechat(id) {
-  navigator.clipboard.writeText(id);
-  alert("✅ WeChat ID е копирано: " + id + "\nПоставете го в приложението WeChat за директен чат.");
-}
-
-function loadScript(s, cb) {
-  const e = document.createElement("script");
-  e.src = s;
-  if (cb) e.onload = cb;
-  document.body.appendChild(e);
-}
-
-const gs = ["https://","www.","gstatic.","com/firebasejs/10.12.2/"].join("");
-loadScript(gs + "firebase-app-compat.js", () => {
-  loadScript(gs + "firebase-firestore-compat.js", startCloud);
-});
-
-const DAYS14 = 14 * 864e5;
-let posts = [];
-let curFilter = "all";
-let catFilter = "";
-let subCatFilter = "";
-let countryFilter = "";
-let col = null;
-let selectedPhotos = [];
-
-const SUB_MAP = {
-  "Агенции": ["Недвижими имоти","Работа и персонал","Туризъм и пътувания","Транспорт и спедиция","Застраховки и финанси","Преводи и консултации","Други агенции"],
-  "Запознанства": ["Сериозна връзка","Приятелство и общуване","Брак и семейство","Пътувания и компания","Онлайн чат и писма"]
-};
-
-const CAT_DESC = {
-  "Автомобили": "🌍 Международно • Коли, бусове, камиони",
-  "Авточасти": "🌍 Международно • Нови и втора употреба",
-  "Работа (Директни обяви)": "🌍 Директно от работодател / търсещ работа",
-  "Агенции": "🌍 Посредници • Имоти, подбор, туризъм",
-  "Запознанства": "🌍 Международни контакти и приятелства",
-  "Недвижими имоти": "🌍 Директни оферти • Продажба и наем",
-  "Електроника": "🌍 Международно • Телефони, компютри",
-  "Ел. техника и уреди": "🌍 Международно • Бяла и черна техника"
-};
-
-function getDoneLabel(cat, type) {
-  if (cat === "Работа (Директни обяви)") return type === "buy" ? "✅ Кандидатът е намерен (Премахни)" : "✅ Позицията е заета (Премахни)";
-  if (cat === "Агенции") return "✅ Офертата е приключена (Премахни)";
-  if (cat === "Запознанства") return "✅ Контактът е осъществен (Премахни)";
-  return type === "buy" ? "✅ Намерено (Премахни)" : "✅ Продадено (Премахни)";
-}
-
-function sharePlatform() {
-  if (navigator.share) {
-    navigator.share({title: "Global Offers (World)", text: "🌈 Безплатна международна платформа без реклами и такси!", url: OFFICIAL_URL});
-  } else {
-    copySiteAddress();
-  }
-}
-
-function previewPhotos(inp) {
-  selectedPhotos = [];
-  const box = document.getElementById("photoPreview");
-  box.innerHTML = "";
-  const files = Array.from(inp.files || []).slice(0, 4);
-  if ((inp.files || []).length > 4) alert("Може да качите максимум 4 снимки!");
-  files.forEach(f => {
-    const r = new FileReader();
-    r.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        const max = 720;
-        let w = img.width;
-        let h = img.height;
-        if (w > h && w > max) { h *= max / w; w = max; }
-        else if (h > max) { w *= max / h; h = max; }
-        c.width = w;
-        c.height = h;
-        c.getContext("2d").drawImage(img, 0, 0, w, h);
-        const data = c.toDataURL("image/jpeg", 0.68);
-        selectedPhotos.push(data);
-        const p = document.createElement("img");
-        p.src = data;
-        box.appendChild(p);
-      };
-      img.src = e.target.result;
-    };
-    r.readAsDataURL(f);
-  });
-}
-
-async function uploadToCloudinary(dataUrl) {
-  try {
-    const fd = new FormData();
-    fd.append("file", dataUrl);
-    fd.append("upload_preset", CLOUDINARY_PRESET);
-    const url = ["https://","api.","cloudinary.","com/v1_1/",CLOUDINARY_CLOUD,"/image/upload"].join("");
-    const res = await fetch(url, {method: "POST", body: fd});
-    const j = await res.json();
-    if (j.secure_url) return j.secure_url;
-  } catch (e) {}
-  return dataUrl;
-}
-
-function updateMyTab() {
-  const mineCount = posts.filter(isMyPost).length;
-  const tabMine = document.getElementById("tabMine");
-  const countSpan = document.getElementById("myPostsCount");
-  if (mineCount > 0) {
-    tabMine.style.display = "inline-block";
-    countSpan.innerText = mineCount;
-  } else {
-    tabMine.style.display = "none";
-    if (curFilter === "mine") {
-      curFilter = "all";
-      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
-      document.getElementById("tabAll").classList.add("active");
-    }
-  }
-}
-
-function startCloud() {
-  try {
-    firebase.initializeApp({
-      apiKey: "AIzaSyDMOHg1-0cLTFNgXvV0qaZaWNOwwdV4z18",
-      authDomain: ["global-offers-2",".firebaseapp",".com"].join(""),
-      projectId: "global-offers-2",
-      storageBucket: "global-offers-2.firebasestorage.app",
-      messagingSenderId: "597932937822",
-      appId: "1:597932937822:web:431d97952b969280121acf"
-    });
-    col = firebase.firestore().collection("offers");
-    col.orderBy("createdAt", "desc").onSnapshot(async snap => {
-      const now = Date.now();
-      const arr = [];
-      for (const d of snap.docs) {
-        const v = d.data();
-        if (v.sold || (now - (v.createdAt || now) > DAYS14)) {
-          try { await col.doc(d.id).delete(); } catch (e) {}
-        } else {
-          arr.push({id: d.id, ...v});
-        }
-      }
-      posts = arr;
-      document.getElementById("cloudStatus").innerText = "☁️ Облакът + 25 GB фото-сървър са активни (" + posts.length + " обяви • 14 дни)";
-      updateMyTab();
-      renderCountries();
-      renderPosts();
-    }, err => {
-      const el = document.getElementById("cloudStatus");
-      el.innerText = "⚠️ " + err.message;
-      el.style.color = "#dc2626";
-    });
-  } catch (e) {
-    const el = document.getElementById("cloudStatus");
-    el.innerText = "⚠️ " + e.message;
-    el.style.color = "#dc2626";
-  }
-}
-
-function renderCountries() {
-  const bar = document.getElementById("countryFilterBar");
-  const found = new Set();
-  posts.forEach(p => {
-    const c = (p.location || "").split(",")[0].trim();
-    if (c) found.add(c);
-  });
-  if (!found.size) { bar.innerHTML = ""; return; }
-  let html = `<span class="c-chip ${!countryFilter?'active':''}" onclick="setCountryFilter('')">🌐 Всички държави</span>`;
-  found.forEach(c => {
-    html += `<span class="c-chip ${countryFilter===c?'active':''}" onclick="setCountryFilter('${esc(c)}')">📍 ${esc(c)}</span>`;
-  });
-  bar.innerHTML = html;
-}
-
-function setCountryFilter(c) {
-  countryFilter = (countryFilter === c) ? "" : c;
-  renderCountries();
-  renderPosts();
-}
-
-async function addPost() {
-  if (!col) return alert("Изчакай облака...");
-  const cat = document.getElementById("reqCategory").value;
-  const subCat = SUB_MAP[cat] ? document.getElementById("reqSubCategory").value : "";
-  const title = document.getElementById("reqTitle").value.trim();
-  const location = document.getElementById("reqLocation").value.trim();
-  const desc = document.getElementById("reqDesc").value.trim();
-  if (!title || !location) return alert("Попълни Заглавие и Държава/Град!");
-  if (["казино","casino","хазарт","наркотик","дрога","оръжие","пистолет","порно","xxx","viagra","виагра"].some(w => (title + " " + desc).toLowerCase().includes(w))) {
-    return alert("Блокирано съдържание!");
-  }
-  const btn = document.getElementById("publishBtn");
-  btn.disabled = true;
-  btn.innerText = "Качване в облака...";
-  try {
-    const finalPhotos = [];
-    for (const imgData of selectedPhotos) {
-      const url = await uploadToCloudinary(imgData);
-      finalPhotos.push(url);
-    }
-    const docRef = await col.add({
-      type: document.getElementById("postType").value,
-      category: cat,
-      subCategory: subCat,
-      title: title,
-      price: document.getElementById("reqPrice").value.trim() || "По договаряне",
-      location: location,
-      photos: finalPhotos,
-      ownerKey: myDeviceKey,
-      phone: document.getElementById("reqPhone").value.trim(),
-      wechat: document.getElementById("reqWechat").value.trim(),
-      telegram: document.getElementById("reqTelegram").value.trim().replace("@", ""),
-      email: document.getElementById("reqEmail").value.trim(),
-      desc: desc,
-      sold: false,
-      createdAt: Date.now()
-    });
-    myPostIds.push(docRef.id);
-    localStorage.setItem("go_my_posts", JSON.stringify(myPostIds));
-    document.getElementById("reqTitle").value = "";
-    document.getElementById("reqPrice").value = "";
-    document.getElementById("reqDesc").value = "";
-    document.getElementById("reqPhotos").value = "";
-    document.getElementById("photoPreview").innerHTML = "";
-    selectedPhotos = [];
-    alert("✅ Публикувано в облака за 14 дни! Можете да управлявате обявата си от бутона „📋 Моите обяви“.");
-  } catch (e) {
-    alert("Грешка: " + e.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "Публикувай безплатно (14 дни)";
-  }
-}
-
-async function finishAndCleanPost(id) {
-  if (!col) return;
-  const p = posts.find(x => x.id === id);
-  if (!p) return;
-  if (!isMyPost(p) && !window.isAdmin) return;
-  if (!confirm("Сигурни ли сте, че сделката е приключена и искате да премахнете обявата си веднага?")) return;
-  try {
-    await col.doc(id).delete();
-    myPostIds = myPostIds.filter(x => x !== id);
-    localStorage.setItem("go_my_posts", JSON.stringify(myPostIds));
-    document.getElementById("dealCongratsMsg").style.display = "block";
-    document.getElementById("supportModal").style.display = "flex";
-  } catch (e) {
-    alert("Грешка: " + e.message);
-  }
-}
-
-async function delAdmin(id) {
-  if (window.isAdmin && col && confirm("Изтрий завинаги?")) {
-    await col.doc(id).delete();
-  }
-}
-
-function setFilter(f, b) {
-  curFilter = f;
-  document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
-  if (b) b.classList.add("active");
-  renderPosts();
-}
-
-function setCatFilter(c) {
-  catFilter = catFilter === c ? "" : c;
-  subCatFilter = "";
-  renderPinned();
-  renderPosts();
-}
-
-function setSubCatFilter(s) {
-  subCatFilter = subCatFilter === s ? "" : s;
-  renderPinned();
-  renderPosts();
-}
-
-function esc(s) {
-  return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
-
-function openImg(src) {
-  const w = window.open("");
-  if (w) w.document.write(`<img src="${src}" style="max-width:100%">`);
-}
-
-function renderPosts() {
-  const list = document.getElementById("requestsList");
-  const q = document.getElementById("searchInput").value.toLowerCase().trim();
-  const now = Date.now();
-  const res = posts.filter(p =>
-    (curFilter !== "mine" || isMyPost(p)) &&
-    (curFilter !== "buy" || p.type === "buy") &&
-    (curFilter !== "sell" || p.type === "sell") &&
-    (!catFilter || p.category === catFilter || (catFilter === "Работа (Директни обяви)" && p.category === "Международна работа")) &&
-    (!subCatFilter || p.subCategory === subCatFilter) &&
-    (!countryFilter || (p.location || "").toLowerCase().startsWith(countryFilter.toLowerCase())) &&
-    (!q || `${p.title} ${p.desc} ${p.location} ${p.category} ${p.subCategory || ''}`.toLowerCase().includes(q))
-  );
-  if (!res.length) {
-    list.innerHTML = '<p style="text-align:center;color:#64748b">Няма обяви.</p>';
-    return;
-  }
-  const wa = ["https://","wa.","me/"].join("");
-  const tg = ["https://","t.","me/"].join("");
-  list.innerHTML = res.map(p => {
-    const d = Math.max(1, Math.ceil((DAYS14 - (now - (p.createdAt || now))) / 864e5));
-    const ph = (p.phone || "").replace(/[^0-9+]/g, "");
-    const wph = ph.replace("+", "");
-    const imgs = (p.photos || []).length ? `<div class="img-grid">${p.photos.map(u => `<img src="${u}" onclick="openImg(this.src)">`).join("")}</div>` : "";
-    const subIcon = p.category === "Запознанства" ? "❤️" : "🏢";
-    const doneBtnText = getDoneLabel(p.category, p.type);
-    const mine = isMyPost(p);
-    return `<div class="request-item"><div>${mine?`<span class="badge badge-mine">⭐ Моя обява</span>`:''}<span class="badge ${p.type==='buy'?'badge-buy':'badge-sell'}">${p.type==='buy'?'🔍 ТЪРСЯ':'🏷️ ПРОДАВАМ / ПРЕДЛАГАМ'}</span><span class="badge badge-cat">📂 ${esc(p.category||'Други')}</span>${p.subCategory?`<span class="badge badge-sub">${subIcon} ${esc(p.subCategory)}</span>`:''}<span class="badge badge-loc">📍 ${esc(p.location)}</span><span class="badge badge-days">⏳ ${d} дни</span></div><h3 style="margin:6px 0;color:#1e3a8a">${esc(p.title)} — <span style="color:#15803d">${esc(p.price)}</span></h3>${imgs}<p style="margin:6px 0;white-space:pre-line">${esc(p.desc)}</p><div class="contact-bar" onclick="regView()">${ph?`<a href="tel:${ph}" class="c-btn c-call">📞 Обади се</a>`:''}${wph?`<a href="${wa}${wph}" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>`:''}${ph?`<a href="viber://chat?number=${encodeURIComponent(ph)}" class="c-btn c-viber">💜 Viber</a>`:''}${p.wechat?`<button type="button" class="c-btn c-wc" onclick="copyWechat('${esc(p.wechat)}')">💚 WeChat</button>`:''}${p.telegram?`<a href="${tg}${encodeURIComponent(p.telegram)}" target="_blank" class="c-btn c-tg">✈️ Telegram</a>`:''}${p.email?`<a href="mailto:${esc(p.email)}" class="c-btn c-mail">✉️ Имейл</a>`:''}<button type="button" class="c-btn c-view">👁️ Преглед</button></div>${mine?`<button type="button" class="sold-btn" onclick="finishAndCleanPost('${p.id}')">${doneBtnText}</button>`:''}${window.isAdmin?`<button type="button" class="delete-admin-btn" onclick="delAdmin('${p.id}')">🗑️ Изтрий</button>`:''}</div>`;
-  }).join("");
-}
-
-const DONATION_LINK = "";
-function openSupportAction() {
-  if (DONATION_LINK) window.open(DONATION_LINK, "_blank");
-  else alert("🙏 Благодарим ви! Сметката за дарения за създателя (М.Д.М.) се подготвя и ще бъде добавена съвсем скоро.");
-}
-
-let vc = parseInt(localStorage.getItem("go_vc") || "0");
-function regView() {
-  vc++;
-  localStorage.setItem("go_vc", vc);
-  if (vc % 25 === 0) {
-    document.getElementById("dealCongratsMsg").style.display = "none";
-    document.getElementById("supportModal").style.display = "flex";
-  }
-}
-function closeSupportModal() {
-  document.getElementById("dealCongratsMsg").style.display = "none";
-  document.getElementById("supportModal").style.display = "none";
-}
-
-window.isAdmin = sessionStorage.getItem("go_adm") === "true";
-function toggleAdminMode() {
-  if (window.isAdmin) {
-    window.isAdmin = false;
-    sessionStorage.removeItem("go_adm");
-  } else if (prompt("Парола:") === "mdm2026") {
-    window.isAdmin = true;
-    sessionStorage.setItem("go_adm", "true");
-  } else {
-    return alert("Грешна парола!");
-  }
-  document.getElementById("adminToggleBtn").innerText = window.isAdmin ? "🔓 Изход Админ" : "🔒 Вход за собственика";
-  renderPosts();
-}
-if (window.isAdmin) document.getElementById("adminToggleBtn").innerText = "🔓 Изход Админ";
-
-let cats = JSON.parse(localStorage.getItem("go_cats_v5") || "null") || ["Автомобили","Авточасти","Работа (Директни обяви)","Агенции","Запознанства","Недвижими имоти","Електроника","Ел. техника и уреди","Инструменти и машини","Дом и градина","Дрехи и обувки","Услуги и транспорт","Земеделие и животни","Спорт и хоби","Други"];
-let pins = JSON.parse(localStorage.getItem("go_pins_v5") || "null") || ["Автомобили","Авточасти","Работа (Директни обяви)","Агенции","Запознанства","Недвижими имоти","Електроника","Ел. техника и уреди"];
-
-function initCats() {
-  document.getElementById("reqCategory").innerHTML = cats.map(c => `<option value="${c}">${c} — Международно</option>`).join("") + '<option value="__new__">➕ Нова категория...</option>';
-  document.getElementById("allCategoriesSelect").innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
-  renderPinned();
-  onPostCategoryChange();
-}
-
-function renderPinned() {
-  document.getElementById("pinnedCategoriesBar").innerHTML = pins.map(c => `<span class="cat-chip ${catFilter===c?'active':''}" onclick="setCatFilter('${c}')"><span class="cat-main">⭐ ${c}</span><span class="cat-sub">${CAT_DESC[c]||"🌍 Международно"}</span></span>`).join("");
-  const subBar = document.getElementById("filterSubBar");
-  const subs = SUB_MAP[catFilter];
-  if (subs) {
-    subBar.style.display = "flex";
-    subBar.innerHTML = `<span class="sub-chip ${!subCatFilter?'active':''}" onclick="setSubCatFilter('')">🌐 Всички (${esc(catFilter)})</span>` + subs.map(s => `<span class="sub-chip ${subCatFilter===s?'active':''}" onclick="setSubCatFilter('${s}')">${s}</span>`).join("");
-  } else {
-    subBar.style.display = "none";
-    subBar.innerHTML = "";
-  }
-}
-
-function togglePinSelectedCategory() {
-  const c = document.getElementById("allCategoriesSelect").value;
-  pins = pins.includes(c) ? pins.filter(x => x !== c) : [...pins, c];
-  localStorage.setItem("go_pins_v5", JSON.stringify(pins));
-  renderPinned();
-}
-
-function onPostCategoryChange() {
-  const v = document.getElementById("reqCategory").value;
-  document.getElementById("customCategoryBox").style.display = v === "__new__" ? "flex" : "none";
-  const subBox = document.getElementById("postSubBox");
-  const subSel = document.getElementById("reqSubCategory");
-  const subs = SUB_MAP[v];
-  if (subs) {
-    subBox.style.display = "block";
-    subSel.innerHTML = subs.map(s => `<option value="${s}">${esc(v)}: ${s}</option>`).join("");
-  } else {
-    subBox.style.display = "none";
-    subSel.innerHTML = "";
-  }
-}
-
-function addNewCategory() {
-  const n = document.getElementById("newCategoryInput").value.trim();
-  if (!n) return;
-  if (!cats.includes(n)) {
-    cats.push(n);
-    localStorage.setItem("go_cats_v5", JSON.stringify(cats));
-  }
-  if (!pins.includes(n)) {
-    pins.push(n);
-    localStorage.setItem("go_pins_v5", JSON.stringify(pins));
-  }
-  document.getElementById("newCategoryInput").value = "";
-  document.getElementById("customCategoryBox").style.display = "none";
-  initCats();
-  document.getElementById("reqCategory").value = n;
-  onPostCategoryChange();
-}
-
+const OFFICIAL_URL=["https://","y7ekosjnx423ha.","github.","io/global-offers/"].join(""),CLOUDINARY_CLOUD="b3ywwco7",CLOUDINARY_PRESET="wgth3s98";
+document.getElementById("officialUrlText").innerText=OFFICIAL_URL;
+let myDeviceKey=localStorage.getItem("go_device_key");
+if(!myDeviceKey){myDeviceKey="dev_"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("go_device_key",myDeviceKey)}
+let myPostIds=JSON.parse(localStorage.getItem("go_my_posts")||"[]");
+function isMyPost(p){return(p.ownerKey&&p.ownerKey===myDeviceKey)||myPostIds.includes(p.id)}
+function copySiteAddress(){navigator.clipboard.writeText(OFFICIAL_URL);alert("✅ Официалният адрес е копиран:\n"+OFFICIAL_URL)}
+function copyWechat(id){navigator.clipboard.writeText(id);alert("✅ WeChat ID е копирано: "+id+"\nПоставете го в приложението WeChat за директен чат.")}
+function loadScript(s,cb){const e=document.createElement("script");e.src=s;if(cb)e.onload=cb;document.body.appendChild(e)}
+const gs=["https://","www.","gstatic.","com/firebasejs/10.12.2/"].join("");
+loadScript(gs+"firebase-app-compat.js",()=>loadScript(gs+"firebase-firestore-compat.js",startCloud));
+const DAYS14=14*864e5;let posts=[],curFilter="all",catFilter="",subCatFilter="",countryFilter="",col=null,selectedPhotos=[];
+const SUB_MAP={"Агенции":["Недвижими имоти","Работа и персонал","Туризъм и пътувания","Транспорт и спедиция","Застраховки и финанси","Преводи и консултации","Други агенции"],"Запознанства":["Сериозна връзка","Приятелство и общуване","Брак и семейство","Пътувания и компания","Онлайн чат и писма"]};
+const CAT_DESC={"Автомобили":"🌍 Международно • Коли, бусове, камиони","Авточасти":"🌍 Международно • Нови и втора употреба","Работа (Директни обяви)":"🌍 Директно от работодател / търсещ работа","Агенции":"🌍 Посредници • Имоти, подбор, туризъм","Запознанства":"🌍 Международни контакти и приятелства","Недвижими имоти":"🌍 Директни оферти • Продажба и наем","Електроника":"🌍 Международно • Телефони, компютри","Ел. техника и уреди":"🌍 Международно • Бяла и черна техника"};
+function getDoneLabel(cat,type){if(cat==="Работа (Директни обяви)")return type==="buy"?"✅ Кандидатът е намерен (Премахни)":"✅ Позицията е заета (Премахни)";if(cat==="Агенции")return"✅ Офертата е приключена (Премахни)";if(cat==="Запознанства")return"✅ Контактът е осъществен (Премахни)";return type==="buy"?"✅ Намерено (Премахни)":"✅ Продадено (Премахни)"}
+function sharePlatform(){if(navigator.share)navigator.share({title:"Global Offers (World)",text:"🌈 Безплатна международна платформа без реклами и такси!",url:OFFICIAL_URL});else copySiteAddress()}
+function previewPhotos(inp){selectedPhotos=[];const box=document.getElementById("photoPreview");box.innerHTML="";const files=Array.from(inp.files||[]).slice(0,4);if((inp.files||[]).length>4)alert("Може да качите максимум 4 снимки!");files.forEach(f=>{const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),max=720;let w=img.width,h=img.height;if(w>h&&w>max){h*=max/w;w=max}else if(h>max){w*=max/h;h=max}c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);const data=c.toDataURL("image/jpeg",0.68);selectedPhotos.push(data);const p=document.createElement("img");p.src=data;box.appendChild(p)};img.src=e.target.result};r.readAsDataURL(f)})}
+async function uploadToCloudinary(dataUrl){try{const fd=new FormData();fd.append("file",dataUrl);fd.append("upload_preset",CLOUDINARY_PRESET);const res=await fetch(["https://","api.","cloudinary.","com/v1_1/",CLOUDINARY_CLOUD,"/image/upload"].join(""),{method:"POST",body:fd});const j=await res.json();if(j.secure_url)return j.secure_url}catch(e){}return dataUrl}
+function updateMyTab(){const c=posts.filter(isMyPost).length,t=document.getElementById("tabMine"),s=document.getElementById("myPostsCount");if(c>0){t.style.display="inline-block";s.innerText=c}else{t.style.display="none";if(curFilter==="mine"){curFilter="all";document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));document.getElementById("tabAll").classList.add("active")}}}
+function startCloud(){try{firebase.initializeApp({apiKey:"AIzaSyDMOHg1-0cLTFNgXvV0qaZaWNOwwdV4z18",authDomain:["global-offers-2",".firebaseapp",".com"].join(""),projectId:"global-offers-2",storageBucket:"global-offers-2.firebasestorage.app",messagingSenderId:"597932937822",appId:"1:597932937822:web:431d97952b969280121acf"});col=firebase.firestore().collection("offers");col.orderBy("createdAt","desc").onSnapshot(async snap=>{const now=Date.now(),arr=[];for(const d of snap.docs){const v=d.data();if(v.sold||(now-(v.createdAt||now)>DAYS14)){try{await col.doc(d.id).delete()}catch(e){}}else arr.push({id:d.id,...v})}posts=arr;document.getElementById("cloudStatus").innerText="☁️ Облакът + 25 GB фото-сървър са активни ("+posts.length+" обяви • 14 дни)";updateMyTab();renderCountries();renderPosts()},err=>{const el=document.getElementById("cloudStatus");el.innerText="⚠️ "+err.message;el.style.color="#dc2626"})}catch(e){const el=document.getElementById("cloudStatus");el.innerText="⚠️ "+e.message;el.style.color="#dc2626"}}
+function renderCountries(){const bar=document.getElementById("countryFilterBar"),found=new Set();posts.forEach(p=>{const c=(p.location||"").split(",")[0].trim();if(c)found.add(c)});if(!found.size){bar.innerHTML="";return}let html=`<span class="c-chip ${!countryFilter?'active':''}" onclick="setCountryFilter('')">🌐 Всички държави</span>`;found.forEach(c=>{html+=`<span class="c-chip ${countryFilter===c?'active':''}" onclick="setCountryFilter('${esc(c)}')">📍 ${esc(c)}</span>`});bar.innerHTML=html}
+function setCountryFilter(c){countryFilter=(countryFilter===c)?"":c;renderCountries();renderPosts()}
+async function addPost(){if(!col)return alert("Изчакай облака...");const cat=document.getElementById("reqCategory").value,subCat=SUB_MAP[cat]?document.getElementById("reqSubCategory").value:"",title=document.getElementById("reqTitle").value.trim(),location=document.getElementById("reqLocation").value.trim(),desc=document.getElementById("reqDesc").value.trim();if(!title||!location)return alert("Попълни Заглавие и Държава/Град!");if(["казино","casino","хазарт","наркотик","дрога","оръжие","пистолет","порно","xxx","viagra","виагра"].some(w=>(title+" "+desc).toLowerCase().includes(w)))return alert("Блокирано съдържание!");const btn=document.getElementById("publishBtn");btn.disabled=true;btn.innerText="Качване в облака...";try{const finalPhotos=[];for(const imgData of selectedPhotos)finalPhotos.push(await uploadToCloudinary(imgData));const docRef=await col.add({type:document.getElementById("postType").value,category:cat,subCategory:subCat,title,price:document.getElementById("reqPrice").value.trim()||"По договаряне",location,photos:finalPhotos,ownerKey:myDeviceKey,phone:document.getElementById("reqPhone").value.trim(),wechat:document.getElementById("reqWechat").value.trim(),telegram:document.getElementById("reqTelegram").value.trim().replace("@",""),email:document.getElementById("reqEmail").value.trim(),desc,sold:false,createdAt:Date.now()});myPostIds.push(docRef.id);localStorage.setItem("go_my_posts",JSON.stringify(myPostIds));document.getElementById("reqTitle").value="";document.getElementById("reqPrice").value="";document.getElementById("reqDesc").value="";document.getElementById("reqPhotos").value="";document.getElementById("photoPreview").innerHTML="";selectedPhotos=[];alert("✅ Публикувано в облака за 14 дни! Можете да управлявате обявата си от бутона „📋 Моите обяви“.")}catch(e){alert("Грешка: "+e.message)}finally{btn.disabled=false;btn.innerText="Публикувай безплатно (14 дни)"}}
+async function finishAndCleanPost(id){if(!col)return;const p=posts.find(x=>x.id===id);if(!p||(!isMyPost(p)&&!window.isAdmin))return;if(!confirm("Сигурни ли сте, че сделката е приключена и искате да премахнете обявата си веднага?"))return;try{await col.doc(id).delete();myPostIds=myPostIds.filter(x=>x!==id);localStorage.setItem("go_my_posts",JSON.stringify(myPostIds));document.getElementById("dealCongratsMsg").style.display="block";document.getElementById("supportModal").style.display="flex"}catch(e){alert("Грешка: "+e.message)}}
+async function delAdmin(id){if(window.isAdmin&&col&&confirm("Изтрий завинаги?"))await col.doc(id).delete()}
+function setFilter(f,b){curFilter=f;document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));if(b)b.classList.add("active");renderPosts()}
+function setCatFilter(c){catFilter=catFilter===c?"":c;subCatFilter="";renderPinned();renderPosts()}
+function setSubCatFilter(s){subCatFilter=subCatFilter===s?"":s;renderPinned();renderPosts()}
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function openImg(src){const w=window.open("");if(w)w.document.write(`<img src="${src}" style="max-width:100%">`)}
+function renderPosts(){const list=document.getElementById("requestsList"),q=document.getElementById("searchInput").value.toLowerCase().trim(),now=Date.now();const res=posts.filter(p=>(curFilter!=="mine"||isMyPost(p))&&(curFilter!=="buy"||p.type==="buy")&&(curFilter!=="sell"||p.type==="sell")&&(!catFilter||p.category===catFilter||(catFilter==="Работа (Директни обяви)"&&p.category==="Международна работа"))&&(!subCatFilter||p.subCategory===subCatFilter)&&(!countryFilter||(p.location||"").toLowerCase().startsWith(countryFilter.toLowerCase()))&&(!q||`${p.title} ${p.desc} ${p.location} ${p.category} ${p.subCategory||''}`.toLowerCase().includes(q)));if(!res.length){list.innerHTML='<p style="text-align:center;color:#64748b">Няма обяви.</p>';return}const wa=["https://","wa.","me/"].join(""),tg=["https://","t.","me/"].join("");list.innerHTML=res.map(p=>{const d=Math.max(1,Math.ceil((DAYS14-(now-(p.createdAt||now)))/864e5)),ph=(p.phone||"").replace(/[^0-9+]/g,""),wph=ph.replace("+",""),imgs=(p.photos||[]).length?`<div class="img-grid">${p.photos.map(u=>`<img src="${u}" onclick="openImg(this.src)">`).join("")}</div>`:"",subIcon=p.category==="Запознанства"?"❤️":"🏢",doneBtnText=getDoneLabel(p.category,p.type),mine=isMyPost(p);return`<div class="request-item"><div>${mine?`<span class="badge badge-mine">⭐ Моя обява</span>`:''}<span class="badge ${p.type==='buy'?'badge-buy':'badge-sell'}">${p.type==='buy'?'🔍 ТЪРСЯ':'🏷️ ПРОДАВАМ / ПРЕДЛАГАМ'}</span><span class="badge badge-cat">📂 ${esc(p.category||'Други')}</span>${p.subCategory?`<span class="badge badge-sub">${subIcon} ${esc(p.subCategory)}</span>`:''}<span class="badge badge-loc">📍 ${esc(p.location)}</span><span class="badge badge-days">⏳ ${d} дни</span></div><h3 style="margin:6px 0;color:#1e3a8a">${esc(p.title)} — <span style="color:#15803d">${esc(p.price)}</span></h3>${imgs}<p style="margin:6px 0;white-space:pre-line">${esc(p.desc)}</p><div class="contact-bar" onclick="regView()">${ph?`<a href="tel:${ph}" class="c-btn c-call">📞 Обади се</a>`:''}${wph?`<a href="${wa}${wph}" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>`:''}${ph?`<a href="viber://chat?number=${encodeURIComponent(ph)}" class="c-btn c-viber">💜 Viber</a>`:''}${p.wechat?`<button type="button" class="c-btn c-wc" onclick="copyWechat('${esc(p.wechat)}')">💚 WeChat</button>`:''}${p.telegram?`<a href="${tg}${encodeURIComponent(p.telegram)}" target="_blank" class="c-btn c-tg">✈️ Telegram</a>`:''}${p.email?`<a href="mailto:${esc(p.email)}" class="c-btn c-mail">✉️ Имейл</a>`:''}<button type="button" class="c-btn c-view">👁️ Преглед</button></div>${mine?`<button type="button" class="sold-btn" onclick="finishAndCleanPost('${p.id}')">${doneBtnText}</button>`:''}${window.isAdmin?`<button type="button" class="delete-admin-btn" onclick="delAdmin('${p.id}')">🗑️ Изтрий</button>`:''}</div>`}).join("")}
+const DONATION_LINK="";function openSupportAction(){if(DONATION_LINK)window.open(DONATION_LINK,"_blank");else alert("🙏 Благодарим ви! Сметката за дарения за създателя (М.Д.М.) се подготвя и ще бъде добавена съвсем скоро.")}
+let vc=parseInt(localStorage.getItem("go_vc")||"0");function regView(){vc++;localStorage.setItem("go_vc",vc);if(vc%25===0){document.getElementById("dealCongratsMsg").style.display="none";document.getElementById("supportModal").style.display="flex"}}
+function closeSupportModal(){document.getElementById("dealCongratsMsg").style.display="none";document.getElementById("supportModal").style.display="none"}
+window.isAdmin=sessionStorage.getItem("go_adm")==="true";function toggleAdminMode(){if(window.isAdmin){window.isAdmin=false;sessionStorage.removeItem("go_adm")}else if(prompt("Парола:")==="mdm2026"){window.isAdmin=true;sessionStorage.setItem("go_adm","true")}else return alert("Грешна парола!");document.getElementById("adminToggleBtn").innerText=window.isAdmin?"🔓 Изход Админ":"🔒 Вход за собственика";renderPosts()}
+if(window.isAdmin)document.getElementById("adminToggleBtn").innerText="🔓 Изход Админ";
+let cats=JSON.parse(localStorage.getItem("go_cats_v5")||"null")||["Автомобили","Авточасти","Работа (Директни обяви)","Агенции","Запознанства","Недвижими имоти","Електроника","Ел. техника и уреди","Инструменти и машини","Дом и градина","Дрехи и обувки","Услуги и транспорт","Земеделие и животни","Спорт и хоби","Други"],pins=JSON.parse(localStorage.getItem("go_pins_v5")||"null")||["Автомобили","Авточасти","Работа (Директни обяви)","Агенции","Запознанства","Недвижими имоти","Електроника","Ел. техника и уреди"];
+function initCats(){document.getElementById("reqCategory").innerHTML=cats.map(c=>`<option value="${c}">${c} — Международно</option>`).join("")+'<option value="__new__">➕ Нова категория...</option>';document.getElementById("allCategoriesSelect").innerHTML=cats.map(c=>`<option value="${c}">${c}</option>`).join("");renderPinned();onPostCategoryChange()}
+function renderPinned(){document.getElementById("pinnedCategoriesBar").innerHTML=pins.map(c=>`<span class="cat-chip ${catFilter===c?'active':''}" onclick="setCatFilter('${c}')"><span class="cat-main">⭐ ${c}</span><span class="cat-sub">${CAT_DESC[c]||"🌍 Международно"}</span></span>`).join("");const subBar=document.getElementById("filterSubBar"),subs=SUB_MAP[catFilter];if(subs){subBar.style.display="flex";subBar.innerHTML=`<span class="sub-chip ${!subCatFilter?'active':''}" onclick="setSubCatFilter('')">🌐 Всички (${esc(catFilter)})</span>`+subs.map(s=>`<span class="sub-chip ${subCatFilter===s?'active':''}" onclick="setSubCatFilter('${s}')">${s}</span>`).join("")}else{subBar.style.display="none";subBar.innerHTML=""}}
+function togglePinSelectedCategory(){const c=document.getElementById("allCategoriesSelect").value;pins=pins.includes(c)?pins.filter(x=>x!==c):[...pins,c];localStorage.setItem("go_pins_v5",JSON.stringify(pins));renderPinned()}
+function onPostCategoryChange(){const v=document.getElementById("reqCategory").value;document.getElementById("customCategoryBox").style.display=v==="__new__"?"flex":"none";const subBox=document.getElementById("postSubBox"),subSel=document.getElementById("reqSubCategory"),subs=SUB_MAP[v];if(subs){subBox.style.display="block";subSel.innerHTML=subs.map(s=>`<option value="${s}">${esc(v)}: ${s}</option>`).join("")}else{subBox.style.display="none";subSel.innerHTML=""}}
+function addNewCategory(){const n=document.getElementById("newCategoryInput").value.trim();if(!n)return;if(!cats.includes(n)){cats.push(n);localStorage.setItem("go_cats_v5",JSON.stringify(cats))}if(!pins.includes(n)){pins.push(n);localStorage.setItem("go_pins_v5",JSON.stringify(pins))}document.getElementById("newCategoryInput").value="";document.getElementById("customCategoryBox").style.display="none";initCats();document.getElementById("reqCategory").value=n;onPostCategoryChange()}
 initCats();
-
-try {
-  const l = (navigator.language || "").split("-")[0].toLowerCase();
-  if (l && l !== "bg" && !document.cookie.match(/googtrans=/)) {
-    document.cookie = `googtrans=/auto/${l};path=/`;
-  }
-} catch (e) {}
-
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({pageLanguage: 'auto', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
-}
+try{const l=(navigator.language||"").split("-")[0].toLowerCase();if(l&&l!=="bg"&&!document.cookie.match(/googtrans=/))document.cookie=`googtrans=/auto/${l};path=/`}catch(e){}
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'auto',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}
 loadScript(["https://","translate.","google.","com/translate_a/element.js?cb=googleTranslateElementInit"].join(""));
-
-function detectUserLocation() {
-  const el = document.getElementById("reqLocation");
-  el.value = "Засичане...";
-  navigator.geolocation.getCurrentPosition(p => {
-    const geoUrl = ["https://","nominatim.","openstreetmap.","org/reverse"].join("") + "?format=json&lat=" + p.coords.latitude + "&lon=" + p.coords.longitude;
-    fetch(geoUrl)
-      .then(r => r.json())
-      .then(d => {
-        el.value = `${d.address.country || ''}, ${d.address.city || d.address.town || ''}`;
-      })
-      .catch(() => { el.value = ""; });
-  }, () => { el.value = ""; });
-}
-
-let tt = null;
-function startVoiceInput() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return alert("Използвай микрофона на клавиатурата!");
-  const r = new SR();
-  r.lang = navigator.language || 'bg-BG';
-  r.onresult = e => {
-    document.getElementById("voiceSourceText").value = e.results[0][0].transcript;
-    translateVoiceText();
-  };
-  r.start();
-}
-
-function translateVoiceText() {
-  clearTimeout(tt);
-  tt = setTimeout(() => {
-    const t = document.getElementById("voiceSourceText").value.trim();
-    const l = document.getElementById("targetLang").value;
-    if (!t) {
-      document.getElementById("voiceTranslatedText").value = "";
-      return;
-    }
-    const trUrl = ["https://","translate.","googleapis.","com/translate_a/single"].join("") + "?client=gtx&sl=auto&tl=" + l + "&dt=t&q=" + encodeURIComponent(t);
-    fetch(trUrl)
-      .then(r => r.json())
-      .then(d => {
-        document.getElementById("voiceTranslatedText").value = d[0].map(x => x[0]).join("");
-      });
-  }, 400);
-}
-
-function copyTranslation() {
-  const t = document.getElementById("voiceTranslatedText").value;
-  if (t) {
-    navigator.clipboard.writeText(t);
-    alert("Копирано!");
-  }
-}
+function detectUserLocation(){const el=document.getElementById("reqLocation");el.value="Засичане...";navigator.geolocation.getCurrentPosition(p=>{fetch(["https://","nominatim.","openstreetmap.","org/reverse"].join("")+"?format=json&lat="+p.coords.latitude+"&lon="+p.coords.longitude).then(r=>r.json()).then(d=>{el.value=`${d.address.country||''}, ${d.address.city||d.address.town||''}`}).catch(()=>{el.value=""})},()=>{el.value=""})}
+let tt=null;function startVoiceInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Използвай микрофона на клавиатурата!");const r=new SR();r.lang=navigator.language||'bg-BG';r.onresult=e=>{document.getElementById("voiceSourceText").value=e.results[0][0].transcript;translateVoiceText()};r.start()}
+function translateVoiceText(){clearTimeout(tt);tt=setTimeout(()=>{const t=document.getElementById("voiceSourceText").value.trim(),l=document.getElementById("targetLang").value;if(!t){document.getElementById("voiceTranslatedText").value="";return}fetch(["https://","translate.","googleapis.","com/translate_a/single"].join("")+"?client=gtx&sl=auto&tl="+l+"&dt=t&q="+encodeURIComponent(t)).then(r=>r.json()).then(d=>{document.getElementById("voiceTranslatedText").value=d[0].map(x=>x[0]).join("")})},400)}
+function copyTranslation(){const t=document.getElementById("voiceTranslatedText").value;if(t){navigator.clipboard.writeText(t);alert("Копирано!")}}
 </script>
 </body>
 </html>

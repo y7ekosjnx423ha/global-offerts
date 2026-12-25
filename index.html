@@ -56,6 +56,7 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 .delete-admin-btn{background:#dc2626;padding:8px 13px;font-size:13px;margin:8px 0 0 6px}
 .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.75);z-index:9999;justify-content:center;align-items:center;padding:15px;box-sizing:border-box}
 .modal-box{background:#fff;max-width:480px;width:100%;clip-path:var(--cut);padding:22px;border-top:6px solid var(--accent);max-height:90vh;overflow-y:auto}
+.deal-congrats-box{display:none;background:#fffbeb;border-left:4px solid #f59e0b;color:#78350f;padding:12px 14px;clip-path:var(--cut-sm);font-size:14.5px;font-weight:700;margin-bottom:14px}
 .modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .close-modal-btn{background:#f1f5f9;color:#475569;font-weight:600}
 .voice-box{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-left:4px solid #0284c7}
@@ -158,6 +159,7 @@ footer{text-align:center;padding:16px 12px 24px;font-size:13px;display:flex;flex
 </div>
 <div class="modal-overlay" id="supportModal">
 <div class="modal-box">
+<div class="deal-congrats-box" id="dealCongratsMsg">Можете да подкрепите при доброжелание от ваша страна с дарение от 1 евро или повече.</div>
 <p>Здравейте на всички! Аз съм <strong>Минчо Димитров Минчев (М.Д.М.)</strong> от България — създател на <strong>Global Offers</strong>. Направих тази платформа с проста идея — за една всеобхватна и световна търговия, без реклами, без такси и без да ни спира това на какъв език говорим. Аз съм човек с <strong>диабет</strong> и просто исках да създам едно свободно място, където всеки да намира и продава каквото му е необходимо.</p>
 <div class="creator-quote">„Можете да подкрепите създателя на Global Offers с дарение с 1 € или с повече — по ваше желание и избор, за което ви благодаря!<br><strong>С уважение: М.Д.М.</strong>“</div>
 <p class="creator-wish">✨ БЛАГОДАРЯ НА ВСИЧКИ ПРЕДВАРИТЕЛНО!</p>
@@ -493,7 +495,8 @@ async function finishAndCleanPost(id) {
     await col.doc(id).delete();
     myPostIds = myPostIds.filter(x => x !== id);
     localStorage.setItem("go_my_posts", JSON.stringify(myPostIds));
-    alert("✅ Благодарим ви! Обявата ви е премахната.");
+    document.getElementById("dealCongratsMsg").style.display = "block";
+    document.getElementById("supportModal").style.display = "flex";
   } catch (e) {
     alert("Грешка: " + e.message);
   }
@@ -575,9 +578,13 @@ let vc = parseInt(localStorage.getItem("go_vc") || "0");
 function regView() {
   vc++;
   localStorage.setItem("go_vc", vc);
-  if (vc % 25 === 0) document.getElementById("supportModal").style.display = "flex";
+  if (vc % 25 === 0) {
+    document.getElementById("dealCongratsMsg").style.display = "none";
+    document.getElementById("supportModal").style.display = "flex";
+  }
 }
 function closeSupportModal() {
+  document.getElementById("dealCongratsMsg").style.display = "none";
   document.getElementById("supportModal").style.display = "none";
 }
 
